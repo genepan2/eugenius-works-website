@@ -192,3 +192,16 @@ test('only black and white, no inline style, no rounded corner, no circle', () =
     }
   }
 });
+
+test('the Speculation-Rules header names a built rule file that prefetches and skips the API', () => {
+  const headers = readFileSync(join(DIST, '_headers'), 'utf8');
+  const path = headers.match(/^\s+Speculation-Rules:\s*"([^"]+)"/m)?.[1];
+  assert.ok(path, '_headers has no Speculation-Rules header');
+  const rules = JSON.parse(readFileSync(join(DIST, path), 'utf8'));
+  assert.ok(rules.prefetch?.length, 'the rule file has no prefetch rule');
+  assert.match(JSON.stringify(rules), /"not":\{"href_matches":"\/api\/\*"\}/);
+  assert.match(
+    headers,
+    new RegExp(`^${path}\\n\\s+Content-Type: application/speculationrules\\+json`, 'm'),
+  );
+});
