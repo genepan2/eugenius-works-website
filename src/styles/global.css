@@ -299,6 +299,12 @@ main > .sr-only + section .word {
   field-sizing: content;
   min-height: calc(6lh + 1rem);
 }
+/* Without field-sizing the box cannot grow, so the visitor may resize it by hand. */
+@supports not (field-sizing: content) {
+  .contact-form textarea {
+    resize: vertical;
+  }
+}
 .button {
   min-height: 44px;
   padding: 0.6rem 1.5rem;

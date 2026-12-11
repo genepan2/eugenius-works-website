@@ -251,7 +251,7 @@ Fine print above a 1px hairline: previous work at the left, "All works" in the c
 ### Contact Form
 The form is on `/contact/` only. The intro sentence above it is body text, 36rem wide. The form is 36rem wide, 2rem below the intro.
 - **Fields:** a fine-print label above each field. The field is a plain box: 1px ink border, paper background, padding 0.5rem 0.65rem, body type. Fields are 1.25rem apart.
-- **Textarea:** the same box. It is at least six lines high, grows with the content and cannot be resized by hand.
+- **Textarea:** the same box. It is at least six lines high, grows with the content and cannot be resized by hand. A browser without `field-sizing` cannot grow it, so there it can be resized vertically.
 - **Focus:** the 2px ink outline with 3px offset.
 - **Notice:** success, failure and busy use the same form, a 1px ink box with padding 0.6rem 0.9rem. The words carry the meaning. After a successful send the notice replaces the form. The script shows it with a class, not with an inline style. The form works without JavaScript.
 
