@@ -65,6 +65,11 @@ a:hover {
 .skip-link:focus {
   top: 1rem;
 }
+/* The skip link moves focus to main (tabindex -1), so screen magnifiers follow it.
+   Main is not a control, so it shows no focus ring. */
+#content:focus {
+  outline: none;
+}
 
 .page {
   max-width: 76rem;
