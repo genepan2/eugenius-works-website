@@ -210,6 +210,21 @@ test('the contact form flag off pauses the form and the health check', async () 
   assert.equal((await send(new Request('https://x/api/health'), off)).status, 503);
 });
 
+test('a preview host checks the input but sends nothing', async () => {
+  const preview = (body: unknown, ip: string) =>
+    new Request('https://abc123-eugenius-works-website.someone.workers.dev/api/contact', {
+      method: 'POST',
+      headers: { 'content-type': 'application/json', 'CF-Connecting-IP': ip },
+      body: JSON.stringify(body),
+    });
+  const before = sent;
+  assert.equal((await run(preview({ ...valid, email: 'no' }, '12.0.0.2'))).status, 400);
+  const res = await run(preview(valid, '12.0.0.3'));
+  assert.equal(res.status, 503);
+  assert.match(res.body.error, /preview/);
+  assert.equal(sent, before, 'a preview sends nothing');
+});
+
 test('each API request writes one data point, unless metrics are off', async () => {
   const points: any[] = [];
   const METRICS = { writeDataPoint: (p: unknown) => points.push(p) };
