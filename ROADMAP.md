@@ -1,19 +1,11 @@
 # Roadmap: eugenius-works-website
 
-_updated 2026-12-11 by Claude_
+_updated 2026-12-13 by Claude_
 
 The plain "Two words" redesign and the technical hardening are live at
 https://eugenius-works.com since 2026-10-08.
 
 ## active
-
-### contact form error state — open
-next: the owner approves the mockup, then build it
-last: 2026-12-11
-From the modern web guidance audit. After a visitor leaves a field empty or invalid, the
-field gets a second ink line inside its border (`:user-invalid`, never `:invalid`) and the
-label reads "– check this field". One fine-print line above the form: "All fields are
-required."
 
 ### contact form receipt check — open
 next: create a full-access Resend API key, put it in `.dev.vars` as `RESEND_API_KEY`, run
@@ -96,12 +88,13 @@ them is planned above; the images and the portrait come from the owner.
 
 ## done
 
-### modern web guidance audit — 2026-12-11
+### modern web guidance audit — 2026-12-13
 Checked the site against the Chrome modern-web-guidance guides. Fixed: the cover loads with
 high priority, speculation rules prefetch same-origin pages on hover (header and file, no
 inline script), the page follows the OS text size, `X-Frame-Options: DENY`, no autocorrect
 in the email field, the skip link moves focus to main, and older browsers can resize the
-message box. Kept on purpose: the display sizes scale with `vw` only, because each maximum
+message box. The contact form marks an invalid field after the visitor touched it, with a
+second ink line and "– check this field" in the label (owner approved 2026-12-13). Kept on purpose: the display sizes scale with `vw` only, because each maximum
 is under 2.5 times its minimum, so 200% zoom works.
 
 ### claude review on every pull request — 2026-11-07
