@@ -1,6 +1,6 @@
 # Roadmap: eugenius-works-website
 
-_updated 2026-11-07 by Droid_
+_updated 2026-12-13 by Claude_
 
 The plain "Two words" redesign and the technical hardening are live at
 https://eugenius-works.com since 2026-10-08.
@@ -87,6 +87,15 @@ No image exists yet. A `cover` field is ready on projects and posts. The pipelin
 them is planned above; the images and the portrait come from the owner.
 
 ## done
+
+### modern web guidance audit — 2026-12-13
+Checked the site against the Chrome modern-web-guidance guides. Fixed: the cover loads with
+high priority, speculation rules prefetch same-origin pages on hover (header and file, no
+inline script), the page follows the OS text size, `X-Frame-Options: DENY`, no autocorrect
+in the email field, the skip link moves focus to main, and older browsers can resize the
+message box. The contact form marks an invalid field after the visitor touched it, with a
+second ink line and "– check this field" in the label (owner approved 2026-12-13). Kept on purpose: the display sizes scale with `vw` only, because each maximum
+is under 2.5 times its minimum, so 200% zoom works.
 
 ### claude review on every pull request — 2026-11-07
 `.github/workflows/claude-review.yml` reviews each pull request and comments on bugs,

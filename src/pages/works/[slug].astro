@@ -53,7 +53,7 @@ const hasBody = (project.body ?? '').replace(/<!--[\s\S]*?-->/g, '').trim().leng
           class="cover mb-6"
           widths={[640, 1280, 1920]}
           sizes="(min-width: 40rem) 576px, 100vw"
-          loading="eager"
+          priority
         />
       )}
       <p>{data.description}</p>
