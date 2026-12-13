@@ -28,6 +28,14 @@ Cloudflare; only `/api/*` runs code (`src/worker.ts`).
 Logs never hold what a visitor typed, their address or their IP (`src/log.ts`). To read
 a message that failed, ask the visitor to write to `hey@eugenius-works.com`.
 
+## Staging
+
+Each push to `develop` deploys the Worker `eugenius-works-website-staging` to
+https://develop.eugenius-works.com (job `staging` in `.github/workflows/ci.yml`,
+`env.staging` in `wrangler.jsonc`). It reads its secrets from the GitHub environment
+`staging`. It has no `RESEND_API_KEY` and `FLAG_CONTACT_FORM` is off, so the form never
+sends an email. Search engines get `X-Robots-Tag: noindex` there.
+
 ## Alerts
 
 - **Health check:** the GitHub Actions workflow `.github/workflows/health.yml` calls
