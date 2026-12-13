@@ -121,7 +121,7 @@
             }
           },
           "503": {
-            "description": "The form is paused (`FLAG_CONTACT_FORM=off`), or `RESEND_API_KEY`, `CONTACT_FROM` or `CONTACT_TO` is not set. The message does not say which setting is missing.",
+            "description": "The form is paused (`FLAG_CONTACT_FORM=off`), the request came to a `*.workers.dev` host (a preview version), or `RESEND_API_KEY`, `CONTACT_FROM` or `CONTACT_TO` is not set. The message does not say which setting is missing.",
             "content": {
               "application/json": {
                 "schema": {

@@ -173,6 +173,13 @@ async function handleContact(
     return fail('The contact form is paused. Please send an email instead.', 503);
   }
 
+  // A preview version (and the workers.dev route) runs with the production
+  // settings. It checks the input like production but never sends an email.
+  if (new URL(request.url).hostname.endsWith('.workers.dev')) {
+    log('info', 'contact.preview', { requestId });
+    return fail('This is a preview. The contact form sends nothing here.', 503);
+  }
+
   if (!configured(env)) {
     log('error', 'contact.not_configured', { requestId });
     return fail('The contact form is not configured yet. Please send an email instead.', 503);

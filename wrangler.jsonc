@@ -24,4 +24,21 @@
   // One data point per /api/ request; see src/metrics.ts and docs/runbook.md.
   "analytics_engine_datasets": [{ "binding": "METRICS", "dataset": "eugenius_works_api" }],
   "observability": { "enabled": true },
+  // Test copy of develop at develop.eugenius-works.com. Deployed by the "staging" job in
+  // .github/workflows/ci.yml. It has no RESEND_API_KEY and the form flag is off, so it
+  // never sends an email. Its metrics go to their own dataset.
+  "env": {
+    "staging": {
+      "name": "eugenius-works-website-staging",
+      "routes": [{ "pattern": "develop.eugenius-works.com", "custom_domain": true }],
+      "vars": {
+        "CONTACT_FROM": "Eugenius Works <contact@eugenius-works.com>",
+        "CONTACT_TO": "hey@eugenius-works.com",
+        "FLAG_CONTACT_FORM": "off",
+      },
+      "analytics_engine_datasets": [
+        { "binding": "METRICS", "dataset": "eugenius_works_api_staging" },
+      ],
+    },
+  },
 }

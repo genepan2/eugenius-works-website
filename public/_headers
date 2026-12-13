@@ -19,3 +19,6 @@
 
 https://:version.:subdomain.workers.dev/*
   X-Robots-Tag: noindex
+
+https://develop.eugenius-works.com/*
+  X-Robots-Tag: noindex
