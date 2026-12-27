@@ -10,7 +10,7 @@
   description: Text, projects or blog posts
 - name: design
   color: 000000
-  description: Visual change; needs the owner's approval of a rendered image
+  description: Visual change; needs the owner's approval of a live preview before the pull request
 - name: contact-form
   color: fbca04
   description: The /api/contact Worker or the form

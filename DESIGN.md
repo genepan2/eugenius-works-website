@@ -119,7 +119,7 @@ The company name is the structure of the site. "Eugenius" is the person and "Wor
 
 The system is plain and has only text. It has one ink, one typeface and one left axis. Lists are rows between hairlines. Status is a word. Forms are plain boxes. There is no symbol, no frame, no picture stand-in and no motion. Interface color stays out, because the images that come later are in color and must stand alone.
 
-The owner selected this structure from a rendered mockup (`.impeccable/mocks/plain/c-desktop.png`) after he rejected an earlier version with status dots. A visual change is shown to the owner as a rendered image and approved before it is built.
+The owner selected this structure from a rendered mockup (`.impeccable/mocks/plain/c-desktop.png`) after he rejected an earlier version with status dots. Build a visual change in a worktree, serve it as a live preview, and open the pull request after the owner approves the preview.
 
 **Key Characteristics:**
 - One ink on one paper. No third value.
@@ -277,7 +277,7 @@ Inline code and code blocks use the monospace stack. A code block has a 1px ink 
 ## Do's and Don'ts
 
 ### Do:
-- **Do** show a visual change to the owner as a rendered image, and build it only after he approves it.
+- **Do** build a visual change in a worktree, serve it as a live preview, and open the pull request after the owner approves the preview.
 - **Do** use only `colors.ink` and `colors.paper`. Show a state through inversion, a hairline or a word.
 - **Do** start each page with one display word at the left edge, and set everything else as normal text.
 - **Do** keep all content on the one left axis.

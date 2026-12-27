@@ -19,4 +19,4 @@ body:
     id: done
     attributes:
       label: Done when
-      description: How to check it is finished. A visual change needs the owner's approval of a rendered image first (DESIGN.md).
+      description: How to check it is finished. A visual change needs the owner's approval of a live preview before the pull request (DESIGN.md).

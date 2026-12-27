@@ -18,7 +18,7 @@ Eugenius Works, a personal site: static Astro 7 with Tailwind v4, served by a Cl
 
 ## Design
 
-`DESIGN.md` is the design system and is binding: black and white only, one typeface, square corners, no motion. `tests/site/site.test.ts` enforces part of it on the build output. Show the owner a visual change as a rendered image and build it after he approves it. `PRODUCT.md` holds the voice and audience.
+`DESIGN.md` is the design system and is binding: black and white only, one typeface, square corners, no motion. `tests/site/site.test.ts` enforces part of it on the build output. Build a visual change in a worktree, serve it as a live preview, and open the pull request after the owner approves the preview. `PRODUCT.md` holds the voice and audience.
 
 Tailwind scans every source file, comments included, for class names. A comment holding a utility class word (for example the word for a rounded corner) puts that rule into the CSS and fails the site test. `src/reading-time.ts` shows the case.
 
