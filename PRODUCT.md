@@ -59,8 +59,8 @@ status, from live product to bare idea. The company name is the structure of the
 - The two-word navigation "Eugenius" / "Works" and the two homepage sections of the same
   names. **The landing page holds only these two sections.** The contact form, the blog
   and everything else live on separate pages.
-- **Image before code.** A visual change is shown to the owner as an image (a rendered
-  mockup) and approved before it is built.
+- **Preview before pull request.** A visual change is built in a worktree and served as a
+  live preview. The pull request opens after the owner approves the preview.
 - The owner's own texts: the about text and the project descriptions. They are not
   rewritten without his approval.
 - No "hire me", no sales language.

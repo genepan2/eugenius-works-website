@@ -245,7 +245,7 @@
       }
     ],
     "dos": [
-      "Do show a visual change to the owner as a rendered image, and build it only after he approves it.",
+      "Do build a visual change in a worktree, serve it as a live preview, and open the pull request after the owner approves the preview.",
       "Do use only `colors.ink` and `colors.paper`. Show a state through inversion, a hairline or a word.",
       "Do start each page with one display word at the left edge, and set everything else as normal text.",
       "Do keep all content on the one left axis.",

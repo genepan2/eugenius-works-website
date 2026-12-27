@@ -44,12 +44,12 @@ last: 2026-09-22
 
 ## planned
 
-Mission-sized work, each with milestones. A visual change starts with a rendered mockup
-the owner approves (DESIGN.md). Suggested order: images first, then the blog, then the
+Mission-sized work, each with milestones. A visual change is built in a worktree, and its
+pull request opens after the owner approves a live preview (DESIGN.md). Suggested order: images first, then the blog, then the
 public record.
 
 ### images for works and blog — planned
-next: write a mission brief; first milestone ends with mockups of a work page and a post
+next: write a mission brief; first milestone ends with a live preview of a work page and a post
 with a cover, for the owner to approve
 last: 2026-11-07
 Color comes in only through images, and none exist yet. Build the path for them: an image
