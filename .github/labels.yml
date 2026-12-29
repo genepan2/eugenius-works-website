@@ -35,6 +35,9 @@
 - name: triage
   color: ededed
   description: New; not yet sorted
+- name: tech-debt
+  color: fbca04
+  description: A known shortcut to pay back
 - name: accessibility
   color: f143ab
   description: Barrier affecting people with disabilities

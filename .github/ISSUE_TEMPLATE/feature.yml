@@ -1,0 +1,28 @@
+name: Feature
+description: A new capability or an improvement.
+labels: ['enhancement', 'triage']
+body:
+  - type: textarea
+    id: why
+    attributes:
+      label: Why
+      description: The problem this solves, and who has it.
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What
+      description: The smallest change that solves it. Link the spec when it exists.
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      options:
+        - pages and design
+        - blog and content
+        - contact form
+        - CI and deployment
+        - docs
+    validations:
+      required: true

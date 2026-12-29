@@ -1,0 +1,35 @@
+name: Tech debt
+description: A known shortcut to pay back. Prefer this over a TODO comment.
+labels: ['tech-debt', 'triage']
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What
+      description: The shortcut and where it is (file, function). Name the marker when there is one (`@ts-nocheck`, `eslint-disable`, ...).
+    validations:
+      required: true
+  - type: textarea
+    id: cost
+    attributes:
+      label: Cost
+      description: What it costs now, or what breaks when nobody pays it back.
+    validations:
+      required: true
+  - type: textarea
+    id: fix
+    attributes:
+      label: Fix
+      description: The smallest change that removes it.
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      options:
+        - pages and design
+        - blog and content
+        - contact form
+        - CI and deployment
+        - docs
+    validations:
+      required: true
