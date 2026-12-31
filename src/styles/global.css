@@ -1,15 +1,15 @@
 @import 'tailwindcss' source(none);
 @source "../";
-@import '@fontsource-variable/jost/wght.css';
+@import '@fontsource-variable/archivo/wght.css';
 
-/* Metric-matched stand-in while Jost loads, so the swap does not move the layout.
-   Values measured from the Jost latin file against Arial. */
+/* Metric-matched stand-in while Archivo loads, so the swap does not move the layout.
+   Values measured from the Archivo latin file against Arial. */
 @font-face {
-  font-family: 'Jost Fallback';
+  font-family: 'Archivo Fallback';
   src: local('Arial'), local('Helvetica');
-  size-adjust: 96%;
-  ascent-override: 111%;
-  descent-override: 39%;
+  size-adjust: 98.4%;
+  ascent-override: 89.2%;
+  descent-override: 21.3%;
   line-gap-override: 0%;
 }
 
@@ -18,7 +18,7 @@
   --color-*: initial;
   --color-ink: #000;
   --color-paper: #fff;
-  --font-sans: 'Jost Variable', 'Jost Fallback', sans-serif;
+  --font-sans: 'Archivo Variable', 'Archivo Fallback', sans-serif;
 }
 
 :root {

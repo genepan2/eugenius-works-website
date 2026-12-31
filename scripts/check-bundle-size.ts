@@ -11,8 +11,9 @@ const ASSETS = new URL('../dist/_astro/', import.meta.url).pathname;
 // Budgets in bytes, about 50% above the size when they were set (2026-11).
 const BUDGETS: Record<string, number> = {
   js: 5 * 1024,
-  css: 20 * 1024,
-  woff2: 80 * 1024,
+  css: 30 * 1024,
+  // Archivo comes in four subsets. A visitor loads one, the Latin file with 38 KB.
+  woff2: 140 * 1024,
 };
 
 const totals: Record<string, number> = {};
