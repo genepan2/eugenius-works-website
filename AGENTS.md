@@ -1,5 +1,7 @@
 # AGENTS.md
 
+Level: live
+
 Eugenius Works, a personal site: static Astro 7 with Tailwind v4, served by a Cloudflare Worker that also runs the contact form at `/api/contact` (`src/worker.ts`, configured by `wrangler.jsonc`). `README.md` covers setup, content frontmatter and the environment variables.
 
 ## Commands
