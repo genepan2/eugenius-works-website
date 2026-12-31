@@ -53,11 +53,12 @@ status, from live product to bare idea. The company name is the structure of the
 - **Black and white only.** The interface carries no color. Reason, from the owner: images
   for blog articles and projects come later and will be colorful, so the interface must
   stay out of their way. Typeface, layout and motion are free.
-- **Plain structure, text only.** No dots, no circles, no status symbols, no picture
-  stand-ins, no decorative devices. The owner rejected a status-dot system on 2026-10-06.
+- **Plain structure.** No dots, no circles, no status symbols and no decorative devices in
+  the interface. Flat and 2D: pictures only for the works and the portrait. The owner rejected a status-dot system on 2026-10-06.
   Status is a word.
-- The two-word navigation "Eugenius" / "Works" and the two homepage sections of the same
-  names. **The landing page holds only these two sections.** The contact form, the blog
+- The two words "Eugenius" / "Works" and the two homepage sections of the same names. On
+  the landing page the words meet at the top while the visitor scrolls and form the logo.
+  No other link stands there: all links are in the footer (owner, 2026-12-31). **The landing page holds only these two sections.** The contact form, the blog
   and everything else live on separate pages.
 - **Preview before pull request.** A visual change is built in a worktree and served as a
   live preview. The pull request opens after the owner approves the preview.
@@ -69,8 +70,8 @@ status, from live product to bare idea. The company name is the structure of the
 
 - Eleven real projects with the owner's descriptions and statuses.
 - The owner's about text (three short paragraphs).
-- No images yet: no portrait, no project screenshots, no article images. Do not fabricate
-  them. Do not fabricate testimonials, numbers, clients or logos.
+- One flat drawing for each project, chosen by the owner on 2026-12-31. No portrait, no
+  logo, no project screenshots and no article images yet. Do not fabricate them. Do not fabricate testimonials, numbers, clients or logos.
 - No published blog posts yet. Four seed posts exist as drafts and are invented text.
 
 ## Product Principles

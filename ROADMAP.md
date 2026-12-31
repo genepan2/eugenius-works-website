@@ -1,11 +1,22 @@
 # Roadmap: eugenius-works-website
 
-_updated 2026-12-13 by Claude_
+_updated 2026-12-31 by Claude_
 
 The plain "Two words" redesign and the technical hardening are live at
 https://eugenius-works.com since 2026-10-08.
 
 ## active
+
+### landing page with pictures — open
+next: the owner checks the live preview, then open the pull request into `develop`
+last: 2026-12-31
+Built on the branch `feat/landing-two-words`: text at the left, one flat picture for each
+work at the right, and the two words that meet at the top and form the wordmark. The
+typeface of the whole site changed from Jost to Archivo, the one in the chosen prototype.
+Still needed from the owner: the portrait (it goes into `.portrait` in
+`src/pages/index.astro`) and the logo icon (it replaces `.lockup-icon` there).
+Later: the same design for the work pages, and links from the project texts to blog
+articles once those exist.
 
 ### contact form receipt check — open
 next: create a full-access Resend API key, put it in `.dev.vars` as `RESEND_API_KEY`, run
@@ -52,7 +63,7 @@ public record.
 next: write a mission brief; first milestone ends with a live preview of a work page and a post
 with a cover, for the owner to approve
 last: 2026-11-07
-Color comes in only through images, and none exist yet. Build the path for them: an image
+Color comes in only through images. The works have one drawing each. Build the path for them: an image
 pipeline with Astro `<Image>` (AVIF and WebP, fixed sizes, no layout shift), alt text
 required in the content schema, a gallery on the work page, the social card taken from the
 cover, and site tests for image weight and dimensions. The images themselves come from the
@@ -83,8 +94,8 @@ ExtraSeat and Triple Digit are marked "live" but have no `url`, so a visitor can
 it. Add the URLs to the project files when they are public.
 
 ### project images and a portrait
-No image exists yet. A `cover` field is ready on projects and posts. The pipeline for
-them is planned above; the images and the portrait come from the owner.
+Each project has a flat drawing as its `cover` since 2026-12-31. Posts have no images yet.
+The pipeline is planned above; the portrait comes from the owner.
 
 ## done
 

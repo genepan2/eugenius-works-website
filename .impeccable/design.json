@@ -121,7 +121,7 @@
       "refersTo": "display",
       "description": "One word at the left edge. The only large element of a section or a page.",
       "html": "<section class=\"ds-word-section\"><h2 class=\"ds-word\">Eugenius</h2><p class=\"ds-word-copy\">Today my focus is on automation and AI. When something is missing, I build it myself. You'll find some of it here.</p></section>",
-      "css": ".ds-word-section { color: var(--color-ink, #000); font-family: var(--font-sans, 'Jost Variable', 'Jost Fallback', sans-serif); } .ds-word { margin: 0 0 clamp(1.25rem, 2.5vw, 2rem); font-size: clamp(3.5rem, 11vw, 6rem); font-weight: 600; line-height: 1; letter-spacing: -0.035em; overflow-wrap: break-word; } .ds-word-copy { max-width: 36rem; margin: 0; font-size: 1.1875rem; line-height: 1.5; text-wrap: pretty; }"
+      "css": ".ds-word-section { color: var(--color-ink, #000); font-family: var(--font-sans, 'Archivo Variable', 'Archivo Fallback', sans-serif); } .ds-word { margin: 0 0 clamp(1.25rem, 2.5vw, 2rem); font-size: clamp(3.5rem, 11vw, 6rem); font-weight: 600; line-height: 1; letter-spacing: -0.035em; overflow-wrap: break-word; } .ds-word-copy { max-width: 36rem; margin: 0; font-size: 1.1875rem; line-height: 1.5; text-wrap: pretty; }"
     },
     {
       "name": "Works Table",
@@ -129,7 +129,7 @@
       "refersTo": "work-row",
       "description": "Rows between hairlines: name and status word at the left, the full description at the right. The last row has no rule below it. Rows stack at 40rem and below.",
       "html": "<table class=\"ds-ledger\"><tbody><tr><th scope=\"row\"><a class=\"ds-ledger-name\" href=\"#\">ExtraSeat</a><span class=\"ds-ledger-fine\">live</span></th><td><p>AI experts who join real video calls as participants.</p></td></tr><tr><th scope=\"row\"><a class=\"ds-ledger-name\" href=\"#\">HushSpeak</a><span class=\"ds-ledger-fine\">paused</span></th><td><p>Dictation without anyone listening in.</p></td></tr></tbody></table>",
-      "css": ".ds-ledger { width: 100%; border-collapse: collapse; border-top: 1px solid var(--color-ink, #000); color: var(--color-ink, #000); font-family: var(--font-sans, 'Jost Variable', 'Jost Fallback', sans-serif); font-size: 1.1875rem; line-height: 1.5; } .ds-ledger tr { border-bottom: 1px solid var(--color-ink, #000); } .ds-ledger tr:last-child { border-bottom: 0; } .ds-ledger th, .ds-ledger td { vertical-align: top; text-align: left; padding: 1.25rem 0; } .ds-ledger th { width: 16rem; padding-right: 2rem; font-weight: 400; } .ds-ledger-name { display: block; color: inherit; font-weight: 600; text-decoration: none; } .ds-ledger-name:hover { background: var(--color-ink, #000); color: var(--color-paper, #fff); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.2em; } .ds-ledger-name:focus-visible { outline: 2px solid var(--color-ink, #000); outline-offset: 3px; } .ds-ledger-fine { font-size: 0.875rem; line-height: 1.4; } .ds-ledger td p { max-width: 44rem; margin: 0; } @media (max-width: 40rem) { .ds-ledger tbody, .ds-ledger tr, .ds-ledger th, .ds-ledger td { display: block; } .ds-ledger th { width: auto; padding: 1.25rem 0 0.35rem; } .ds-ledger td { padding-top: 0; } }"
+      "css": ".ds-ledger { width: 100%; border-collapse: collapse; border-top: 1px solid var(--color-ink, #000); color: var(--color-ink, #000); font-family: var(--font-sans, 'Archivo Variable', 'Archivo Fallback', sans-serif); font-size: 1.1875rem; line-height: 1.5; } .ds-ledger tr { border-bottom: 1px solid var(--color-ink, #000); } .ds-ledger tr:last-child { border-bottom: 0; } .ds-ledger th, .ds-ledger td { vertical-align: top; text-align: left; padding: 1.25rem 0; } .ds-ledger th { width: 16rem; padding-right: 2rem; font-weight: 400; } .ds-ledger-name { display: block; color: inherit; font-weight: 600; text-decoration: none; } .ds-ledger-name:hover { background: var(--color-ink, #000); color: var(--color-paper, #fff); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.2em; } .ds-ledger-name:focus-visible { outline: 2px solid var(--color-ink, #000); outline-offset: 3px; } .ds-ledger-fine { font-size: 0.875rem; line-height: 1.4; } .ds-ledger td p { max-width: 44rem; margin: 0; } @media (max-width: 40rem) { .ds-ledger tbody, .ds-ledger tr, .ds-ledger th, .ds-ledger td { display: block; } .ds-ledger th { width: auto; padding: 1.25rem 0 0.35rem; } .ds-ledger td { padding-top: 0; } }"
     },
     {
       "name": "Contact Form",
@@ -137,7 +137,7 @@
       "refersTo": "input",
       "description": "Plain boxed fields with fine-print labels and the solid button. On /contact/ only.",
       "html": "<form class=\"ds-form\"><div><label class=\"ds-form-label\" for=\"ds-form-name\">Name</label><input class=\"ds-form-field\" id=\"ds-form-name\" type=\"text\"></div><div><label class=\"ds-form-label\" for=\"ds-form-message\">Message</label><textarea class=\"ds-form-field ds-form-textarea\" id=\"ds-form-message\" rows=\"3\"></textarea></div><button type=\"button\" class=\"ds-form-button\">Send</button></form>",
-      "css": ".ds-form { max-width: 36rem; color: var(--color-ink, #000); font-family: var(--font-sans, 'Jost Variable', 'Jost Fallback', sans-serif); font-size: 1.1875rem; line-height: 1.5; caret-color: var(--color-ink, #000); } .ds-form > div + div, .ds-form > div + button { margin-top: 1.25rem; } .ds-form-label { display: block; font-size: 0.875rem; line-height: 1.4; } .ds-form-field { display: block; box-sizing: border-box; width: 100%; margin-top: 0.3rem; padding: 0.5rem 0.65rem; border: 1px solid var(--color-ink, #000); border-radius: 0; background: var(--color-paper, #fff); color: inherit; font: inherit; } .ds-form-textarea { resize: none; field-sizing: content; min-height: calc(3lh + 1rem); } .ds-form-field:focus-visible, .ds-form-button:focus-visible { outline: 2px solid var(--color-ink, #000); outline-offset: 3px; } .ds-form-button { min-height: 44px; padding: 0.6rem 1.5rem; border: 1px solid var(--color-ink, #000); border-radius: 0; background: var(--color-ink, #000); color: var(--color-paper, #fff); font: inherit; font-weight: 600; cursor: pointer; } .ds-form-button:hover { background: var(--color-paper, #fff); color: var(--color-ink, #000); }"
+      "css": ".ds-form { max-width: 36rem; color: var(--color-ink, #000); font-family: var(--font-sans, 'Archivo Variable', 'Archivo Fallback', sans-serif); font-size: 1.1875rem; line-height: 1.5; caret-color: var(--color-ink, #000); } .ds-form > div + div, .ds-form > div + button { margin-top: 1.25rem; } .ds-form-label { display: block; font-size: 0.875rem; line-height: 1.4; } .ds-form-field { display: block; box-sizing: border-box; width: 100%; margin-top: 0.3rem; padding: 0.5rem 0.65rem; border: 1px solid var(--color-ink, #000); border-radius: 0; background: var(--color-paper, #fff); color: inherit; font: inherit; } .ds-form-textarea { resize: none; field-sizing: content; min-height: calc(3lh + 1rem); } .ds-form-field:focus-visible, .ds-form-button:focus-visible { outline: 2px solid var(--color-ink, #000); outline-offset: 3px; } .ds-form-button { min-height: 44px; padding: 0.6rem 1.5rem; border: 1px solid var(--color-ink, #000); border-radius: 0; background: var(--color-ink, #000); color: var(--color-paper, #fff); font: inherit; font-weight: 600; cursor: pointer; } .ds-form-button:hover { background: var(--color-paper, #fff); color: var(--color-ink, #000); }"
     },
     {
       "name": "Button",
@@ -145,7 +145,7 @@
       "refersTo": "button",
       "description": "Solid ink at rest, paper on hover, still solid ink when disabled.",
       "html": "<button class=\"ds-button\">Send</button> <button class=\"ds-button\" disabled>Sending…</button>",
-      "css": ".ds-button { min-height: 44px; padding: 0.6rem 1.5rem; border: 1px solid var(--color-ink, #000); border-radius: 0; background: var(--color-ink, #000); color: var(--color-paper, #fff); font-family: var(--font-sans, 'Jost Variable', 'Jost Fallback', sans-serif); font-size: 1.1875rem; font-weight: 600; cursor: pointer; } .ds-button:hover { background: var(--color-paper, #fff); color: var(--color-ink, #000); } .ds-button:focus-visible { outline: 2px solid var(--color-ink, #000); outline-offset: 3px; } .ds-button:disabled { background: var(--color-ink, #000); color: var(--color-paper, #fff); cursor: progress; }"
+      "css": ".ds-button { min-height: 44px; padding: 0.6rem 1.5rem; border: 1px solid var(--color-ink, #000); border-radius: 0; background: var(--color-ink, #000); color: var(--color-paper, #fff); font-family: var(--font-sans, 'Archivo Variable', 'Archivo Fallback', sans-serif); font-size: 1.1875rem; font-weight: 600; cursor: pointer; } .ds-button:hover { background: var(--color-paper, #fff); color: var(--color-ink, #000); } .ds-button:focus-visible { outline: 2px solid var(--color-ink, #000); outline-offset: 3px; } .ds-button:disabled { background: var(--color-ink, #000); color: var(--color-paper, #fff); cursor: progress; }"
     },
     {
       "name": "Notice",
@@ -153,7 +153,7 @@
       "refersTo": "notice",
       "description": "One form for success, failure and busy. The words carry the meaning.",
       "html": "<p class=\"ds-notice\">Thank you. Your message is on its way. I will reply to the address you gave.</p>",
-      "css": ".ds-notice { max-width: 36rem; margin: 0; padding: 0.6rem 0.9rem; border: 1px solid var(--color-ink, #000); color: var(--color-ink, #000); font-family: var(--font-sans, 'Jost Variable', 'Jost Fallback', sans-serif); font-size: 1.1875rem; line-height: 1.5; }"
+      "css": ".ds-notice { max-width: 36rem; margin: 0; padding: 0.6rem 0.9rem; border: 1px solid var(--color-ink, #000); color: var(--color-ink, #000); font-family: var(--font-sans, 'Archivo Variable', 'Archivo Fallback', sans-serif); font-size: 1.1875rem; line-height: 1.5; }"
     },
     {
       "name": "Running Head",
@@ -161,7 +161,7 @@
       "refersTo": "link",
       "description": "The two-word wordmark at the top left. Each word is a link to its landing section.",
       "html": "<header class=\"ds-head\"><nav class=\"ds-head-wordmark\"><a href=\"#\">Eugenius</a><a href=\"#\">Works</a></nav></header>",
-      "css": ".ds-head { display: flex; padding-block: 1.25rem 1.5rem; color: var(--color-ink, #000); font-family: var(--font-sans, 'Jost Variable', 'Jost Fallback', sans-serif); } .ds-head-wordmark { display: flex; gap: 0.3em; font-size: 1rem; font-weight: 600; } .ds-head-wordmark a { display: inline-flex; align-items: center; min-height: 36px; padding-inline: 0.15em; margin-inline: -0.15em; color: inherit; text-decoration: none; } .ds-head-wordmark a:hover { background: var(--color-ink, #000); color: var(--color-paper, #fff); } .ds-head-wordmark a:focus-visible { outline: 2px solid var(--color-ink, #000); outline-offset: 3px; }"
+      "css": ".ds-head { display: flex; padding-block: 1.25rem 1.5rem; color: var(--color-ink, #000); font-family: var(--font-sans, 'Archivo Variable', 'Archivo Fallback', sans-serif); } .ds-head-wordmark { display: flex; gap: 0.3em; font-size: 1rem; font-weight: 600; } .ds-head-wordmark a { display: inline-flex; align-items: center; min-height: 36px; padding-inline: 0.15em; margin-inline: -0.15em; color: inherit; text-decoration: none; } .ds-head-wordmark a:hover { background: var(--color-ink, #000); color: var(--color-paper, #fff); } .ds-head-wordmark a:focus-visible { outline: 2px solid var(--color-ink, #000); outline-offset: 3px; }"
     },
     {
       "name": "Text Link",
@@ -169,7 +169,7 @@
       "refersTo": "link",
       "description": "Underlined at rest, inverted at once on hover, outlined on focus.",
       "html": "<p class=\"ds-link-copy\">The <a class=\"ds-link\" href=\"#\">privacy policy</a> says what happens to it.</p>",
-      "css": ".ds-link-copy { margin: 0; color: var(--color-ink, #000); font-family: var(--font-sans, 'Jost Variable', 'Jost Fallback', sans-serif); font-size: 1.1875rem; line-height: 1.5; } .ds-link { color: inherit; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.2em; } .ds-link:hover { background: var(--color-ink, #000); color: var(--color-paper, #fff); } .ds-link:focus-visible { outline: 2px solid var(--color-ink, #000); outline-offset: 3px; }"
+      "css": ".ds-link-copy { margin: 0; color: var(--color-ink, #000); font-family: var(--font-sans, 'Archivo Variable', 'Archivo Fallback', sans-serif); font-size: 1.1875rem; line-height: 1.5; } .ds-link { color: inherit; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.2em; } .ds-link:hover { background: var(--color-ink, #000); color: var(--color-paper, #fff); } .ds-link:focus-visible { outline: 2px solid var(--color-ink, #000); outline-offset: 3px; }"
     },
     {
       "name": "Fine-Print Footer",
@@ -177,7 +177,7 @@
       "refersTo": "link",
       "description": "A hairline, two rows of fine-print links, and the copyright line.",
       "html": "<footer class=\"ds-foot\"><ul><li><a href=\"#\">Home</a></li><li><a href=\"#\">Works</a></li><li><a href=\"#\">Contact</a></li></ul><ul><li><a href=\"#\">Imprint</a></li><li><a href=\"#\">Privacy</a></li><li><a href=\"#\">X</a></li></ul><p>© Eugenius Works OÜ</p></footer>",
-      "css": ".ds-foot { padding-block: 1rem 2.5rem; border-top: 1px solid var(--color-ink, #000); color: var(--color-ink, #000); font-family: var(--font-sans, 'Jost Variable', 'Jost Fallback', sans-serif); font-size: 0.875rem; line-height: 1.4; } .ds-foot ul { display: flex; flex-wrap: wrap; column-gap: 1.25rem; margin: 0; padding: 0; list-style: none; } .ds-foot a { display: inline-flex; align-items: center; min-height: 36px; padding-inline: 8px; margin-inline: -8px; color: inherit; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.2em; } .ds-foot a:hover { background: var(--color-ink, #000); color: var(--color-paper, #fff); } .ds-foot a:focus-visible { outline: 2px solid var(--color-ink, #000); outline-offset: 3px; } .ds-foot p { margin: 0.75rem 0 0; }"
+      "css": ".ds-foot { padding-block: 1rem 2.5rem; border-top: 1px solid var(--color-ink, #000); color: var(--color-ink, #000); font-family: var(--font-sans, 'Archivo Variable', 'Archivo Fallback', sans-serif); font-size: 0.875rem; line-height: 1.4; } .ds-foot ul { display: flex; flex-wrap: wrap; column-gap: 1.25rem; margin: 0; padding: 0; list-style: none; } .ds-foot a { display: inline-flex; align-items: center; min-height: 36px; padding-inline: 8px; margin-inline: -8px; color: inherit; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.2em; } .ds-foot a:hover { background: var(--color-ink, #000); color: var(--color-paper, #fff); } .ds-foot a:focus-visible { outline: 2px solid var(--color-ink, #000); outline-offset: 3px; } .ds-foot p { margin: 0.75rem 0 0; }"
     }
   ],
   "narrative": {
@@ -185,7 +185,7 @@
     "overview": "The company name is the structure of the site. \"Eugenius\" is the person and \"Works\" is the work. The landing page holds these two sections and nothing else. Each section starts with its word, set large at the left edge. Everything below the word is normal text.\n\nThe system is plain and has only text. It has one ink, one typeface and one left axis. Lists are rows between hairlines. Status is a word. Forms are plain boxes. There is no symbol, no frame, no picture stand-in and no motion. Interface color stays out, because the images that come later are in color and must stand alone.\n\nThe owner selected this structure from a rendered mockup (`.impeccable/mocks/plain/c-desktop.png`) after he rejected an earlier version with status dots. A visual change is shown to the owner as a rendered image and approved before it is built.",
     "keyCharacteristics": [
       "One ink on one paper. No third value.",
-      "One typeface, Jost, in two weights: 400 and 600.",
+      "One typeface, Archivo, in two weights: 400 and 600.",
       "One display word for each landing section or page. No other large element.",
       "One left axis. Nothing is centered.",
       "Hairlines of 1px rule the rows. Corners are square.",

@@ -6,56 +6,56 @@ colors:
   paper: "#fff"
 typography:
   display:
-    fontFamily: "Jost Variable, Jost Fallback, sans-serif"
+    fontFamily: "Archivo Variable, Archivo Fallback, sans-serif"
     fontSize: "clamp(3.5rem, 11vw, 6rem)"
     fontWeight: 600
     lineHeight: 1
     letterSpacing: "-0.035em"
   display-long:
-    fontFamily: "Jost Variable, Jost Fallback, sans-serif"
+    fontFamily: "Archivo Variable, Archivo Fallback, sans-serif"
     fontSize: "clamp(2.75rem, 11vw, 6rem)"
     fontWeight: 600
     lineHeight: 1
     letterSpacing: "-0.035em"
   headline:
-    fontFamily: "Jost Variable, Jost Fallback, sans-serif"
+    fontFamily: "Archivo Variable, Archivo Fallback, sans-serif"
     fontSize: "clamp(2.25rem, 4.6vw, 4rem)"
     fontWeight: 600
     lineHeight: 1.05
     letterSpacing: "-0.025em"
   title:
-    fontFamily: "Jost Variable, Jost Fallback, sans-serif"
+    fontFamily: "Archivo Variable, Archivo Fallback, sans-serif"
     fontSize: "1.75rem"
     fontWeight: 600
     lineHeight: 1.2
     letterSpacing: "-0.01em"
   body:
-    fontFamily: "Jost Variable, Jost Fallback, sans-serif"
+    fontFamily: "Archivo Variable, Archivo Fallback, sans-serif"
     fontSize: "1.1875rem"
     fontWeight: 400
     lineHeight: 1.5
   body-reading:
-    fontFamily: "Jost Variable, Jost Fallback, sans-serif"
+    fontFamily: "Archivo Variable, Archivo Fallback, sans-serif"
     fontSize: "1.1875rem"
     fontWeight: 400
     lineHeight: 1.6
   body-strong:
-    fontFamily: "Jost Variable, Jost Fallback, sans-serif"
+    fontFamily: "Archivo Variable, Archivo Fallback, sans-serif"
     fontSize: "1.1875rem"
     fontWeight: 600
     lineHeight: 1.5
   quote:
-    fontFamily: "Jost Variable, Jost Fallback, sans-serif"
+    fontFamily: "Archivo Variable, Archivo Fallback, sans-serif"
     fontSize: "1.375rem"
     fontWeight: 400
     lineHeight: 1.4
   wordmark:
-    fontFamily: "Jost Variable, Jost Fallback, sans-serif"
+    fontFamily: "Archivo Variable, Archivo Fallback, sans-serif"
     fontSize: "1rem"
     fontWeight: 600
     lineHeight: 1.5
   label:
-    fontFamily: "Jost Variable, Jost Fallback, sans-serif"
+    fontFamily: "Archivo Variable, Archivo Fallback, sans-serif"
     fontSize: "0.875rem"
     fontWeight: 400
     lineHeight: 1.4
@@ -115,17 +115,17 @@ components:
 
 **Creative North Star: "Two words"**
 
-The company name is the structure of the site. "Eugenius" is the person and "Works" is the work. The landing page holds these two sections and nothing else. Each section starts with its word, set large at the left edge. Everything below the word is normal text.
+The company name is the structure of the site. "Eugenius" is the person and "Works" is the work. The landing page holds these two sections and nothing else. When the visitor scrolls, the two words meet at the top of the window and form the wordmark. Each section starts with its word, set large at the left edge. Everything below the word is normal text.
 
-The system is plain and has only text. It has one ink, one typeface and one left axis. Lists are rows between hairlines. Status is a word. Forms are plain boxes. There is no symbol, no frame, no picture stand-in and no motion. Interface color stays out, because the images that come later are in color and must stand alone.
+The interface is plain and has only text. The one exception is the pictures of the works and the portrait. It has one ink, one typeface and one left axis. Lists are rows between hairlines. Status is a word. Forms are plain boxes. There is no symbol, no frame and no motion. Interface color stays out, because the images that come later are in color and must stand alone.
 
 The owner selected this structure from a rendered mockup (`.impeccable/mocks/plain/c-desktop.png`) after he rejected an earlier version with status dots. Build a visual change in a worktree, serve it as a live preview, and open the pull request after the owner approves the preview.
 
 **Key Characteristics:**
 - One ink on one paper. No third value.
-- One typeface, Jost, in two weights: 400 and 600.
+- One typeface, Archivo, in two weights: 400 and 600.
 - One display word for each landing section or page. No other large element.
-- One left axis. Nothing is centered.
+- One left axis. Nothing is centered. On the landing page a column of pictures stands at the right edge.
 - Hairlines of 1px rule the rows. Corners are square.
 - Status is a word.
 - No motion.
@@ -149,16 +149,17 @@ The palette is two values: pure black ink on pure white paper.
 
 ## Typography
 
-**Display Font:** Jost Variable (self-hosted through `@fontsource-variable/jost`, latin file preloaded), with "Jost Fallback"
-**Body Font:** Jost Variable, the same family
-**Label/Mono Font:** Jost for labels. Code in post bodies uses the system monospace stack (`ui-monospace, SFMono-Regular, Menlo, Consolas, monospace`) at 0.85em. This is the only other family.
+**Display Font:** Archivo Variable (self-hosted through `@fontsource-variable/archivo`, latin file preloaded), with "Archivo Fallback"
+**Body Font:** Archivo Variable, the same family
+**Label/Mono Font:** Archivo for labels. Code in post bodies uses the system monospace stack (`ui-monospace, SFMono-Regular, Menlo, Consolas, monospace`) at 0.85em. This is the only other family.
 
-**Character:** One geometric sans in the Futura line does all the work. The display word is demi-bold and tight. All other text is regular weight at 19px.
+**Character:** One plain grotesque does all the work. The display word is demi-bold and tight. All other text is regular weight at 19px.
 
-"Jost Fallback" is local Arial or Helvetica with adjusted metrics (`size-adjust: 96%`, `ascent-override: 111%`, `descent-override: 39%`, `line-gap-override: 0%`). The font swap does not move the layout.
+"Archivo Fallback" is local Arial or Helvetica with adjusted metrics (`size-adjust: 98.4%`, `ascent-override: 89.2%`, `descent-override: 21.3%`, `line-gap-override: 0%`). The font swap does not move the layout.
 
 ### Hierarchy
-- **Display** (600, `clamp(3.5rem, 11vw, 6rem)`, line-height 1, tracking -0.035em): the display word. "Eugenius" and "Works" on the landing page. On other pages it is the page word: "Works", the title of a work, "Blog", "Contact", "Imprint", "Privacy", "Not found". It has no period. Long words can break.
+- **Display** (600, `clamp(3.5rem, 11vw, 6rem)`, line-height 1, tracking -0.035em): the display word on every page except the landing page. It is the page word: "Works", the title of a work, "Blog", "Contact", "Imprint", "Privacy", "Not found". It has no period. Long words can break.
+- **Landing word** (600, 56px in a window of 1440px, 2.25rem on a phone, tracking -0.02em): "Eugenius", "Works" and the names of the works on the landing page.
 - **Display, long** (600, `clamp(2.75rem, 11vw, 6rem)`): the title of a work on its own page. The lower floor keeps a long title whole on a 320px screen.
 - **Headline** (600, `clamp(2.25rem, 4.6vw, 4rem)`, line-height 1.05, tracking -0.025em, max 22ch, balanced): the title of a blog post. It replaces the display word on a post page.
 - **Title** (600, 1.75rem, line-height 1.2, tracking -0.01em): subheads of the legal pages. A post body `h2` is `clamp(1.625rem, 2.5vw, 2.125rem)` and an `h3` is 1.25rem, both 600 at line-height 1.15.
@@ -166,21 +167,26 @@ The palette is two values: pure black ink on pure white paper.
 - **Body, reading** (400, 1.1875rem, line-height 1.6): post bodies, work pages and legal pages in the 36rem column.
 - **Body, strong** (600, 1.1875rem): the name of a work in the table and the title of a post in the list. Same size as body.
 - **Quote** (400, 1.375rem, line-height 1.4): block quotes in a post, behind a 1px ink rule at the left with 1.5rem padding.
-- **Wordmark** (600, 1rem): the two words "Eugenius" and "Works" in the running head.
+- **Wordmark** (600, 1rem): the two words "Eugenius" and "Works" in the running head of every page except the landing page.
 - **Label** (400, 0.875rem, line-height 1.4, tabular numerals): fine print. The status word, dates, form labels, work meta, pager, footer.
 
 ### Named Rules
-**The One Word Rule.** Each landing section and each page has exactly one large element: its display word, or the post title on a post page. No second large line, no headline sentence, no subtitle in a display size.
+**The One Word Rule.** Each page except the landing page has exactly one large element: its display word, or the post title on a post page. No second large line, no headline sentence, no subtitle in a display size.
 
 **The Status Is A Word Rule.** The status of a work is the plain word in fine print under its name: live, in progress, prototype, paused, idea. No symbol, size or shape carries status.
 
 ## Layout
 
-The page is one column, 76rem wide at most, with a gutter of `clamp(1rem, 4vw, 3rem)`. All content starts at the same left edge: the running head, the display word, the text, the table, the form, the footer. Nothing is centered or right-aligned, except the "next" link of the pager.
+This section describes every page except the landing page, which has its own paragraph below. The page is one column, 76rem wide at most, with a gutter of `clamp(1rem, 4vw, 3rem)`. All content starts at the same left edge: the running head, the display word, the text, the table, the form, the footer. Nothing is centered or right-aligned, except the "next" link of the pager.
 
 **Vertical rhythm.** The display word has `clamp(3rem, 6vw, 5rem)` above it and `clamp(1.25rem, 2.5vw, 2rem)` below it. The first word of a page has `clamp(1.5rem, 3vw, 2.5rem)` above it. The footer stands `clamp(4rem, 8vw, 7rem)` below the content.
 
-**The landing page.** Two sections only: "Eugenius" with the three about paragraphs in the reading column, then "Works" with the works table. The page has a visually hidden `h1` "Eugenius Works", and the two words are `h2`.
+**The landing page.** Two sections only: "Eugenius" with the three about paragraphs, then "Works" with one row for each work. It uses the full width of the window and has no header. The page has a visually hidden `h1` "Eugenius Works", and the two words are `h2`.
+- **From 66.25rem:** text at the left, a column of pictures at the right edge, without gaps. All sizes scale with the window up to 1760px. In a window of 1440px the picture column is 504px, the portrait field is 504px high, a row is at least 420px high, and the text column starts at 304px.
+- **Below 66.25rem:** one column. The portrait comes first, then the text. In a row the picture comes first, then name, status and description. Pictures are 6:5 and go from edge to edge.
+- **The wordmark.** At load there is no bar. "Eugenius" stays at the top of the window when the page scrolls. "Works" comes up, stops next to it on the same line and brings a 1px hairline with it. At that moment the logo icon appears at once. Nothing else stands in the bar. The words only follow the scroll: no transition, no change of size.
+- **The footer** holds all links. The copyright line stands on ink under the pictures.
+- **Stand-ins:** the ink field is the place of the portrait, and the ink square is the place of the logo icon.
 
 **The reading column.** 36rem wide at most, flush left. Blocks are 1em apart. Sections of the legal pages are 3rem apart. Long URLs wrap at any width. The contact form, its notices and its intro text use the same 36rem width.
 
@@ -197,13 +203,13 @@ The page is one column, 76rem wide at most, with a gutter of `clamp(1rem, 4vw, 3
 The system is flat. There are no shadows, no blur, no layers and no tonal steps. A state change swaps ink and paper. It never lifts an element.
 
 ### Named Rules
-**The Flat Paper Rule.** Nothing stands above the paper. Separation comes from a hairline or from white space, not from depth.
+**The Flat Paper Rule.** Nothing stands above the paper, except the wordmark of the landing page, which covers the text that scrolls under it. Separation comes from a hairline or from white space, not from depth.
 
 **The No Motion Rule.** Nothing moves. There is no transition, no animation, no page transition and no smooth scrolling. A state changes at once.
 
 ## Shapes
 
-All corners are square (radius 0). The system has no circle and no rounded form. Two tests enforce this on the build output: no `border-radius` other than 0, and no `<circle>` element.
+All corners are square (radius 0). The interface has no circle and no rounded form. Pictures are free. Two tests enforce this on the build output: no `border-radius` other than 0, and no `<circle>` element outside of the pictures.
 
 Two line types exist:
 - **1px solid ink:** the hairlines of the table and the post list, the pager rule, the footer rule, the field borders, the notice border, the code block border, the quote rule, the link underline.
@@ -221,7 +227,7 @@ Hairlines divide rows. They do not enclose content. Only form fields, notices an
 ## Components
 
 ### Display Word
-One word at the left edge in the display role. It is a heading (`h2` on the landing page, `h1` on other pages). It names the section or the page and does nothing else. It is not a link.
+One word at the left edge in the display role. It is a heading (`h1`). It names the section or the page and does nothing else. It is not a link.
 
 ### Links
 - **Rest:** ink text, 1px underline, 0.2em offset.
@@ -230,10 +236,13 @@ One word at the left edge in the display role. It is a heading (`h2` on the land
 - No separate pressed state is built.
 
 ### Running Head
-The wordmark stands at the top left: the two words "Eugenius" and "Works", weight 600, 1rem, with a 0.3em gap and no separator. Each word is a link to its landing section. The links have no underline and a minimum height of 36px (44px on touch screens). Nothing else is in the head.
+Every page except the landing page has it. The wordmark stands at the top left: the two words "Eugenius" and "Works", weight 600, 1rem, with a 0.3em gap and no separator. Each word is a link to its landing section. The links have no underline and a minimum height of 36px (44px on touch screens). Nothing else is in the head.
+
+### Work Row (landing page)
+A hairline above the text, then the name as an underlined link, the status word, the full description, and the picture. The link of the name also covers the picture. The pictures are flat drawings on a 12 × 10 grid in `src/assets/works/`.
 
 ### Works Table
-A real table with visually hidden column heads ("Work", "Description").
+On `/works/`. A real table with visually hidden column heads ("Work", "Description").
 - A 1px ink hairline above the table and between the rows. The last row has no rule below it: the footer rule closes the page. Cell padding 1.25rem above and below. Text aligns to the top.
 - **Left cell:** the name of the work as a link, weight 600, no underline at rest. Under it the status word in fine print.
 - **Right cell:** the full description in body text.
@@ -304,7 +313,6 @@ The owner saw these in an earlier build and rejected them on 2026-10-06 ("remove
 - Circles of any kind.
 - Frames around content (the keyline "ad" frame).
 - A headline sentence above the about text.
-- Picture stand-ins: a drawn device in the place of a real image.
 - A dashed coupon around the contact form.
 - Page transitions.
 - A contact form, a blog list or any third section on the landing page.

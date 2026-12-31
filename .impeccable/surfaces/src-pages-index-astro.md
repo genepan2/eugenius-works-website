@@ -34,7 +34,7 @@ person, "Works" is the work. The landing page holds these two sections and nothi
 This refuses the earlier ad concept and every device that is not text: no dots, no
 circles, no status symbols, no frames, no picture stand-ins.
 
-OWN-WORLD: One ink, `#000` on `#fff`, no gray, no color. One typeface, Jost. Exactly one
+OWN-WORLD: One ink, `#000` on `#fff`, no gray, no color. One typeface, Archivo. Exactly one
 large element per section: the section word, set as a display word at the left edge.
 Everything else is normal text. Lists are tables ruled by 1px hairlines. Status is a
 word. Forms are plain 1px boxes. One left axis for everything.
