@@ -27,7 +27,8 @@ status: live                  # live | in progress | prototype | paused | idea
 headline: A short line        # optional
 url: https://example.com      # optional
 repo: https://github.com/...  # optional, only when open source
-cover: ../../assets/cover.png # optional, a local file under src/assets/
+cover: ../../assets/works/name.svg # optional, a local file under src/assets/
+coverAlt: What the picture shows # required when there is a cover
 order: 4                      # optional sort key, lower first
 ---
 ```

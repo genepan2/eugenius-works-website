@@ -14,6 +14,8 @@ const BUDGETS: Record<string, number> = {
   css: 30 * 1024,
   // Archivo comes in four subsets. A visitor loads one, the Latin file with 38 KB.
   woff2: 140 * 1024,
+  // The pictures of the works. Astro writes three copies of each one, and a page uses one.
+  svg: 145 * 1024,
 };
 
 const totals: Record<string, number> = {};

@@ -22,6 +22,8 @@ interface Props {
   /** Path of the social card, relative to the site root. */
   image?: string;
   jsonLd?: object | object[];
+  /** The landing page: full width, no header, the two words form the wordmark. */
+  landing?: boolean;
 }
 
 const {
@@ -32,6 +34,7 @@ const {
   publishedTime,
   image = '/og.png',
   jsonLd,
+  landing = false,
 } = Astro.props;
 const hasPosts = (await getPublishedPosts()).length > 0;
 const imageUrl = new URL(image, Astro.site).href;
@@ -99,18 +102,20 @@ const analyticsEnabled =
     <a href="#content" class="skip-link fine">
       Skip to content
     </a>
-    <div class="page flex min-h-screen flex-col">
-      <header class="running-head">
-        {/*
-          The two words are the wordmark. A small gap and no separator keeps
-          them reading as "Eugenius Works" rather than as a menu.
-        */}
-        <nav class="wordmark" aria-label="Primary">
-          {NAV_LINKS.map((link) => (
-            <a href={link.href}>{link.label}</a>
-          ))}
-        </nav>
-      </header>
+    <div class={landing ? 'landing' : 'page flex min-h-screen flex-col'}>
+      {!landing && (
+        <header class="running-head">
+          {/*
+            The two words are the wordmark. A small gap and no separator keeps
+            them reading as "Eugenius Works" rather than as a menu.
+          */}
+          <nav class="wordmark" aria-label="Primary">
+            {NAV_LINKS.map((link) => (
+              <a href={link.href}>{link.label}</a>
+            ))}
+          </nav>
+        </header>
+      )}
 
       <main id="content" class="flex-1" tabindex="-1">
         <slot />
@@ -121,7 +126,8 @@ const analyticsEnabled =
           <ul>
             {FOOTER_SITE_LINKS.filter(
               // Without a published post the blog is empty: no link to it.
-              (link) => hasPosts || link.href !== '/blog/',
+              // The landing page does not link to itself.
+              (link) => (hasPosts || link.href !== '/blog/') && !(landing && link.href === '/'),
             ).map((link) => (
               <li>
                 <a href={link.href}>{link.label}</a>

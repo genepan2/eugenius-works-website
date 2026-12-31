@@ -108,6 +108,10 @@ test('no file loads Google Fonts or a gray utility', () => {
   }
 });
 
+// Pictures are the only place for color and round shapes: the works' covers, which Astro
+// writes to _astro/. An SVG file outside of it, such as the favicon, belongs to the interface.
+const isPicture = (name: string) => name.startsWith('_astro/') && name.endsWith('.svg');
+
 // One ink. Built CSS and SVG carry only black, white and transparent. In HTML the
 // only color is the theme-color meta tag; links and JSON-LD hold `#fragments`
 // and URLs, which are not colors, so the HTML is not scanned for hex.
@@ -155,10 +159,10 @@ function colorProblems(raw: string): string[] {
   return bad;
 }
 
-test('only black and white, no inline style, no rounded corner, no circle', () => {
+test('the interface has only black and white, no inline style, no rounded corner, no circle', () => {
   for (const file of files) {
     const name = relative(DIST, file);
-    if (/\.(css|svg)$/.test(file)) {
+    if (/\.(css|svg)$/.test(file) && !isPicture(name)) {
       assert.deepEqual(
         colorProblems(readFileSync(file, 'utf8')),
         [],
@@ -187,7 +191,7 @@ test('only black and white, no inline style, no rounded corner, no circle', () =
         `${name}: non-zero border-radius`,
       );
     }
-    if (/\.(html|svg)$/.test(file)) {
+    if (/\.(html|svg)$/.test(file) && !isPicture(name)) {
       assert.ok(!/<circle[\s>]/.test(readFileSync(file, 'utf8')), `${name}: has a <circle>`);
     }
   }
@@ -204,4 +208,21 @@ test('the Speculation-Rules header names a built rule file that prefetches and s
     headers,
     new RegExp(`^${path}\\n\\s+Content-Type: application/speculationrules\\+json`, 'm'),
   );
+});
+
+test('the landing page has no header, and its footer holds the links', () => {
+  const html = readFileSync(join(DIST, 'index.html'), 'utf8');
+  assert.ok(!/<header[\s>]/.test(html), 'the landing page has a header');
+  const footer = html.slice(html.indexOf('<footer'));
+  for (const href of ['/works/', '/contact/', '/imprint/', '/privacy/']) {
+    assert.ok(footer.includes(`href="${href}"`), `the footer has no link to ${href}`);
+  }
+  assert.match(readFileSync(join(DIST, 'works/index.html'), 'utf8'), /<header[\s>]/);
+});
+
+test('every work on the landing page has a picture with a text alternative', () => {
+  const html = readFileSync(join(DIST, 'index.html'), 'utf8');
+  const rows = html.match(/<article class="work-row"[\s\S]*?<\/article>/g) ?? [];
+  assert.ok(rows.length > 0, 'the landing page lists no work');
+  for (const row of rows) assert.match(row, /<img\b[^>]*\salt="[^"]+"/);
 });

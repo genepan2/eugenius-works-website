@@ -1,37 +1,48 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import WorkTable from '../components/WorkTable.astro';
+import WorkRows from '../components/WorkRows.astro';
 import { person, website } from '../jsonld';
 import { getSortedProjects } from '../content';
 
 const projects = await getSortedProjects();
 ---
 
-<BaseLayout jsonLd={[person, website]}>
+<BaseLayout jsonLd={[person, website]} landing>
   <h1 class="sr-only">Eugenius Works</h1>
 
-  {/* The two halves of the company name, and the two header links. */}
-  <section id="eugenius" class="scroll-mt-8">
-    <h2 class="word">Eugenius</h2>
-    <div class="reading copy">
-      <p>
-        I studied communication design because I was fascinated by good ideas in advertising. After
-        that, I spent years freelancing in print and web, and when a project called for it, backend
-        too.
-      </p>
-      <p>
-        Today my focus is on automation and AI. When something is missing, I build it myself. You'll
-        find some of it here.
-      </p>
-      <p>
-        What interests me in all of this is how problems get solved, in design, technology and
-        business. That's what I write about here.
-      </p>
-    </div>
-  </section>
+  {/* Black until the portrait exists. Then put the image inside this element. */}
+  <div class="portrait"></div>
 
-  <section id="works" class="scroll-mt-8">
-    <h2 class="word">Works</h2>
-    <WorkTable projects={projects} />
+  {/*
+    The two halves of the company name. Each one scrolls up with the page and stays
+    at the top. There they stand side by side and form the wordmark.
+  */}
+  <h2 class="lockup lockup-first" id="eugenius">
+    Eugenius
+  </h2>
+  <div class="about">
+    <p>
+      I studied communication design because I was fascinated by good ideas in advertising. After
+      that, I spent years freelancing in print and web, and when a project called for it, backend
+      too.
+    </p>
+    <p>
+      Today my focus is on automation and AI. When something is missing, I build it myself. You'll
+      find some of it here.
+    </p>
+    <p>
+      What interests me in all of this is how problems get solved, in design, technology and
+      business. That's what I write about here.
+    </p>
+  </div>
+
+  <section id="works" aria-labelledby="works-word">
+    {/* The black square stands in for the logo icon. It shows when both words meet. */}
+    <h2 class="lockup lockup-second" id="works-word">
+      Works<span class="lockup-icon"></span>
+    </h2>
+    <WorkRows projects={projects} />
   </section>
 </BaseLayout>
+
+<script src="../scripts/lockup.ts"></script>
