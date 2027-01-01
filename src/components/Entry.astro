@@ -1,0 +1,15 @@
+---
+/** One ruled row of a text page: a heading in the left column, the text beside it. */
+interface Props {
+  title: string;
+}
+
+const { title } = Astro.props;
+---
+
+<section class="entry">
+  <h2 class="side">{title}</h2>
+  <div class="text">
+    <slot />
+  </div>
+</section>

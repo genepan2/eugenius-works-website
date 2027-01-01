@@ -217,7 +217,26 @@ test('the landing page has no header, and its footer holds the links', () => {
   for (const href of ['/works/', '/contact/', '/imprint/', '/privacy/']) {
     assert.ok(footer.includes(`href="${href}"`), `the footer has no link to ${href}`);
   }
-  assert.match(readFileSync(join(DIST, 'works/index.html'), 'utf8'), /<header[\s>]/);
+});
+
+test('every other page has the logo as its header, and all pages share one footer', () => {
+  const footerOf = (html: string) =>
+    html
+      .slice(html.indexOf('<footer'), html.indexOf('</footer>'))
+      // The landing page does not link to itself.
+      .replace(/<li>\s*<a href="\/">Home<\/a>\s*<\/li>/, '')
+      .replace(/\s+/g, ' ')
+      .replace(/> </g, '><');
+  const landing = footerOf(readFileSync(join(DIST, 'index.html'), 'utf8'));
+  for (const page of pages) {
+    const name = relative(DIST, page);
+    const html = readFileSync(page, 'utf8');
+    assert.equal(footerOf(html), landing, `${name}: has its own footer`);
+    if (name === 'index.html') continue;
+    const header = html.match(/<header class="site-head">[\s\S]*?<\/header>/)?.[0] ?? '';
+    assert.match(header, /<a href="\/" aria-label="[^"]+"/, `${name}: no logo link to the start`);
+    assert.equal((header.match(/<rect\b/g) ?? []).length, 6, `${name}: the logo is not complete`);
+  }
 });
 
 test('every work on the landing page has a picture with a text alternative', () => {

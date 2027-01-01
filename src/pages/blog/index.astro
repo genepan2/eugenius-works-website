@@ -10,6 +10,9 @@ const posts = await getPublishedPosts();
   title="Blog"
   description="Articles about design, development, artificial intelligence, entrepreneurship, and business."
 >
-  <h1 class="word">Blog</h1>
-  {posts.length === 0 ? <p>No posts yet.</p> : <PostList posts={posts} />}
+  <header class="page-head">
+    <h1 class="page-name">Blog</h1>
+    {posts.length === 0 && <p>No posts yet.</p>}
+  </header>
+  {posts.length > 0 && <PostList posts={posts} />}
 </BaseLayout>

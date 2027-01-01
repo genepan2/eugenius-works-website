@@ -39,33 +39,17 @@ const hasBody = (project.body ?? '').replace(/<!--[\s\S]*?-->/g, '').trim().leng
     data.url,
   )}
 >
-  <article>
-    <header class="page-head">
-      <h1 class="word word-long">{data.title}</h1>
-      <p class="fine">{data.status}</p>
-    </header>
-
-    <div class="reading copy mt-8">
-      {data.cover && (
-        <Image
-          src={data.cover}
-          alt={data.coverAlt!}
-          class="cover mb-6"
-          widths={[640, 1280, 1920]}
-          sizes="(min-width: 40rem) 576px, 100vw"
-          priority
-        />
-      )}
+  <article class="work-row">
+    <div class="work-text">
+      <h1 class="page-name">{data.title}</h1>
+      <p>{data.status}</p>
       <p>{data.description}</p>
       {hasBody && (
         <div class="prose">
           <Content />
         </div>
       )}
-    </div>
-
-    <div class="work-meta fine">
-      <p>
+      <p class="work-links">
         {data.url && (
           <>
             <a href={data.url} rel="noopener" aria-label={`${data.title} website`}>
@@ -85,17 +69,25 @@ const hasBody = (project.body ?? '').replace(/<!--[\s\S]*?-->/g, '').trim().leng
         <a href={`/contact/?re=${encodeURIComponent(data.title)}`}>Send a note</a>
       </p>
     </div>
+    {data.cover && <Image src={data.cover} alt={data.coverAlt!} priority />}
   </article>
 
-  <nav class="pager fine" aria-label="More works">
-    <a href={`/works/${prev.id}/`} class="pager-prev" rel="prev">
-      Previous: {prev.data.title}
-    </a>
-    <a href="/works/" class="pager-all">
-      All works
-    </a>
-    <a href={`/works/${next.id}/`} class="pager-next" rel="next">
-      Next: {next.data.title}
-    </a>
+  <nav class="pager" aria-label="More works">
+    {[
+      { label: 'Next', rel: 'next', work: next },
+      { label: 'Previous', rel: 'prev', work: prev },
+    ].map(({ label, rel, work }) => (
+      <div class="work-row">
+        <div class="work-text">
+          <p>{label}</p>
+          <p class="name">
+            <a href={`/works/${work.id}/`} rel={rel}>
+              {work.data.title}
+            </a>
+          </p>
+        </div>
+        {work.data.cover && <Image src={work.data.cover} alt="" />}
+      </div>
+    ))}
   </nav>
 </BaseLayout>

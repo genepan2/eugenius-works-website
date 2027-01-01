@@ -27,17 +27,9 @@ export const COMPANY = {
   director: 'Eugen Panov',
 };
 
-// The header is the wordmark, not a menu: two words reading "Eugenius Works",
-// each scrolling to its homepage section. Root-relative so they also work from
-// a non-homepage page — navigate home first, then scroll.
-export const NAV_LINKS = [
-  { label: 'Eugenius', href: '/#eugenius' },
-  { label: 'Works', href: '/#works' },
-];
-
-// The header reaches only the two homepage sections, so the footer carries
-// every other page. Adding a link stays a one-line change in one of these two
-// arrays. Row 1 is the site itself, row 2 is legal and social.
+// The header holds only the logo, so the footer carries every link. Adding a link stays
+// a one-line change in one of these two arrays. Row 1 is the site itself, row 2 is legal
+// and social.
 export const FOOTER_SITE_LINKS = [
   { label: 'Home', href: '/' },
   { label: 'Works', href: '/works/' },

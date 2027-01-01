@@ -1,12 +1,14 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import WorkTable from '../../components/WorkTable.astro';
+import WorkRows from '../../components/WorkRows.astro';
 import { getSortedProjects } from '../../content';
 
 const projects = await getSortedProjects();
 ---
 
 <BaseLayout title="Works" description="Products, tools and experiments by Eugen Panov.">
-  <h1 class="word">Works</h1>
-  <WorkTable projects={projects} />
+  <header class="page-head above-pictures">
+    <h1 class="page-name">Works</h1>
+  </header>
+  <WorkRows projects={projects} heading="h2" />
 </BaseLayout>

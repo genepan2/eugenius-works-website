@@ -6,12 +6,12 @@ import {
   SITE_DESCRIPTION,
   AUTHOR,
   ENTITY,
-  NAV_LINKS,
   FOOTER_SITE_LINKS,
   FOOTER_LEGAL_LINKS,
   CLOUDFLARE_ANALYTICS_TOKEN,
 } from '../consts';
 import { getPublishedPosts } from '../content';
+import LogoHalf from '../components/LogoHalf.astro';
 
 interface Props {
   title?: string;
@@ -22,7 +22,7 @@ interface Props {
   /** Path of the social card, relative to the site root. */
   image?: string;
   jsonLd?: object | object[];
-  /** The landing page: full width, no header, the two words form the wordmark. */
+  /** The landing page: its two large words become the logo, so it has no header. */
   landing?: boolean;
 }
 
@@ -102,26 +102,21 @@ const analyticsEnabled =
     <a href="#content" class="skip-link fine">
       Skip to content
     </a>
-    <div class={landing ? 'landing' : 'page flex min-h-screen flex-col'}>
+    <div class:list={['site', { landing }]}>
       {!landing && (
-        <header class="running-head">
-          {/*
-            The two words are the wordmark. A small gap and no separator keeps
-            them reading as "Eugenius Works" rather than as a menu.
-          */}
-          <nav class="wordmark" aria-label="Primary">
-            {NAV_LINKS.map((link) => (
-              <a href={link.href}>{link.label}</a>
-            ))}
-          </nav>
+        <header class="site-head">
+          <a href="/" aria-label={`${SITE_NAME}, home`}>
+            <LogoHalf word="Eugenius" />
+            <LogoHalf word="Works" />
+          </a>
         </header>
       )}
 
-      <main id="content" class="flex-1" tabindex="-1">
+      <main id="content" tabindex="-1">
         <slot />
       </main>
 
-      <footer class="colophon fine">
+      <footer class="colophon">
         <nav aria-label="Footer">
           <ul>
             {FOOTER_SITE_LINKS.filter(
@@ -142,7 +137,7 @@ const analyticsEnabled =
             ))}
           </ul>
         </nav>
-        <p class="mt-3">
+        <p>
           © {new Date().getFullYear()} {ENTITY}
         </p>
       </footer>

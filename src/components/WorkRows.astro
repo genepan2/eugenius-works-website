@@ -4,17 +4,19 @@ import { Image } from 'astro:assets';
 
 interface Props {
   projects: CollectionEntry<'projects'>[];
+  /** Level of the names: one below the heading above the list. */
+  heading: 'h2' | 'h3';
 }
 
-const { projects } = Astro.props;
+const { projects, heading: Heading } = Astro.props;
 ---
 
 {projects.map((project, i) => (
   <article class="work-row">
     <div class="work-text">
-      <h3>
+      <Heading class="name">
         <a href={`/works/${project.id}/`}>{project.data.title}</a>
-      </h3>
+      </Heading>
       <p>{project.data.status}</p>
       <p>{project.data.description}</p>
     </div>

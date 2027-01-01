@@ -31,51 +31,42 @@ const text = encodeURIComponent(post.data.title);
   publishedTime={post.data.date}
   jsonLd={postLd(post.data.title, post.data.date, canonical)}
 >
-  <article>
-    <header class="page-head">
-      <h1 class="title">{post.data.title}</h1>
-      <p class="fine">
-        <time datetime={post.data.date.toISOString()}>{date}</time>
-        {post.data.tags.length > 0 && <span>, {post.data.tags.join(', ')}</span>}
-        <span>, {minutes} min read</span>
-      </p>
-    </header>
-
-    {post.data.cover && (
-      <Image
-        src={post.data.cover}
-        alt=""
-        class="cover mt-8 max-w-[36rem]"
-        widths={[640, 1280, 1920]}
-        sizes="(min-width: 40rem) 576px, 100vw"
-        priority
-      />
-    )}
-
-    <div class="reading prose copy mt-10">
+  <article class="page-head">
+    <h1 class="page-name">{post.data.title}</h1>
+    <p class="side">
+      <time datetime={post.data.date.toISOString()}>{date}</time>
+      {post.data.tags.length > 0 && <span>, {post.data.tags.join(', ')}</span>}
+      <span>, {minutes} min read</span>
+    </p>
+    <div class="prose">
+      {post.data.cover && (
+        <Image
+          src={post.data.cover}
+          alt=""
+          widths={[640, 1280, 1920]}
+          sizes="(min-width: 66.25rem) 40vw, 100vw"
+          priority
+        />
+      )}
       <Content />
     </div>
   </article>
 
-  <p class="share fine mt-12">
-    {'Share: '}
-    <a href={`https://x.com/intent/post?url=${url}&text=${text}`} rel="noopener noreferrer">
-      X
-    </a>
-    {', '}
-    <a
-      href={`https://www.linkedin.com/sharing/share-offsite/?url=${url}`}
-      rel="noopener noreferrer"
-    >
-      LinkedIn
-    </a>
-    {', '}
-    <a href={`mailto:?subject=${text}&body=${url}`}>Email</a>
-  </p>
-
-  <p class="fine mt-12">
-    <a href="/blog/" class="inline-flex min-h-9 items-center">
-      All posts
-    </a>
-  </p>
+  <div class="entry share">
+    <p class="side">Share</p>
+    <p>
+      <a href={`https://x.com/intent/post?url=${url}&text=${text}`} rel="noopener noreferrer">
+        X
+      </a>
+      {', '}
+      <a
+        href={`https://www.linkedin.com/sharing/share-offsite/?url=${url}`}
+        rel="noopener noreferrer"
+      >
+        LinkedIn
+      </a>
+      {', '}
+      <a href={`mailto:?subject=${text}&body=${url}`}>Email</a>
+    </p>
+  </div>
 </BaseLayout>

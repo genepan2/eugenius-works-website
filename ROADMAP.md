@@ -7,7 +7,7 @@ https://eugenius-works.com since 2026-10-08.
 
 ## active
 
-### landing page with pictures — open
+### new design with pictures on all pages — open
 next: the owner checks the live preview, then open the pull request into `develop`
 last: 2027-01-01
 Built on the branch `feat/landing-two-words`: text at the left, one flat picture for each
@@ -17,8 +17,8 @@ The typeface of the whole site changed from Jost to Archivo, the one in the chos
 The letters of the logo file are not Archivo.
 Still needed from the owner: the portrait (it goes into `.portrait` in
 `src/pages/index.astro`).
-Later: the same design for the work pages, and links from the project texts to blog
-articles once those exist.
+All other pages use the same frame, header and footer (`src/layouts/BaseLayout.astro`).
+Later: links from the project texts to blog articles once those exist.
 
 ### contact form receipt check — open
 next: create a full-access Resend API key, put it in `.dev.vars` as `RESEND_API_KEY`, run

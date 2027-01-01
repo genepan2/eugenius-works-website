@@ -71,212 +71,13 @@ a:hover {
   outline: none;
 }
 
-.page {
-  max-width: 76rem;
-  margin-inline: auto;
-  padding-inline: clamp(1rem, 4vw, 3rem);
-}
-
-/* Running head */
-.running-head {
-  display: flex;
-  padding-block: 1.25rem 1.5rem;
-}
-.wordmark {
-  display: flex;
-  gap: 0.3em;
-  font-size: 1rem;
-  font-weight: 600;
-}
-.wordmark a {
-  display: inline-flex;
-  align-items: center;
-  min-height: 36px;
-  padding-inline: 0.15em;
-  margin-inline: -0.15em;
-  text-decoration: none;
-}
-
-/* Type roles. One large element per section: the display word. */
-.word {
-  font-size: clamp(3.5rem, 11vw, 6rem);
-  font-weight: 600;
-  line-height: 1;
-  letter-spacing: -0.035em;
-  overflow-wrap: break-word;
-  margin-block: clamp(3rem, 6vw, 5rem) clamp(1.25rem, 2.5vw, 2rem);
-}
-/* Work titles can be long: a lower floor keeps them whole at 320px. */
-.word-long {
-  font-size: clamp(2.75rem, 11vw, 6rem);
-}
-main > :first-child .word,
-main > .word:first-child,
-main > .sr-only + section .word {
-  margin-top: clamp(1.5rem, 3vw, 2.5rem);
-}
-.subhead {
-  font-size: 1.75rem;
-  font-weight: 600;
-  line-height: 1.2;
-  letter-spacing: -0.01em;
-}
-.copy {
-  font-size: 1.1875rem;
-  line-height: 1.5;
-  text-wrap: pretty;
-  hyphens: manual;
-  overflow-wrap: break-word;
-}
 .fine {
   font-size: 0.875rem;
   line-height: 1.4;
   font-variant-numeric: tabular-nums;
 }
 
-/* Reading column: one left axis, about 36rem. Long URLs wrap at any width. */
-.reading {
-  max-width: 36rem;
-  overflow-wrap: anywhere;
-}
-.reading > * + * {
-  margin-top: 1em;
-}
-.reading section {
-  margin-top: 3rem;
-}
-.reading section > * + * {
-  margin-top: 1rem;
-}
-.reading dl > div + div {
-  margin-top: 0.85rem;
-}
-.page-head .word,
-.page-head .title {
-  margin-bottom: 0.5rem;
-}
-.cover {
-  display: block;
-  width: 100%;
-  height: auto;
-}
-
-/* Works and posts: rows ruled by ink hairlines. */
-.ledger {
-  width: 100%;
-  border-collapse: collapse;
-  border-top: 1px solid var(--color-ink);
-}
-.ledger tbody tr,
-.ledger li {
-  border-bottom: 1px solid var(--color-ink);
-}
-/* The footer rule closes the list. */
-.ledger tbody tr:last-child,
-.ledger li:last-child {
-  border-bottom: 0;
-}
-.ledger th,
-.ledger td {
-  vertical-align: top;
-  text-align: left;
-  padding-block: 1.25rem;
-}
-.ledger tbody th {
-  width: 16rem;
-  padding-right: 2rem;
-  font-weight: 400;
-}
-.ledger .name {
-  display: block;
-  font-weight: 600;
-  text-decoration: none;
-}
-.ledger a.name:hover {
-  text-decoration: underline;
-}
-.ledger td p {
-  max-width: 44rem;
-}
-.ledger li {
-  padding-block: 1.25rem;
-}
-@media (max-width: 40rem) {
-  .ledger tbody,
-  .ledger tr,
-  .ledger th,
-  .ledger td {
-    display: block;
-  }
-  .ledger tbody th {
-    width: auto;
-    padding: 1.25rem 0 0.35rem;
-  }
-  .ledger td {
-    padding-top: 0;
-  }
-}
-
-/* Work page */
-.work-meta {
-  margin-top: 1.5rem;
-}
-.work-meta > * + * {
-  margin-top: 0.35rem;
-}
-.pager {
-  display: grid;
-  grid-template-columns: 1fr auto 1fr;
-  grid-template-areas: 'prev all next';
-  column-gap: 1.5rem;
-  margin-top: clamp(3rem, 6vw, 4rem);
-  padding-top: 1rem;
-  border-top: 1px solid var(--color-ink);
-}
-.pager a {
-  display: inline-flex;
-  align-items: center;
-  min-height: 36px;
-}
-.pager-prev {
-  grid-area: prev;
-  justify-self: start;
-}
-.pager-all {
-  grid-area: all;
-  justify-self: center;
-}
-.pager-next {
-  grid-area: next;
-  justify-self: end;
-}
-@media (max-width: 40rem) {
-  .pager {
-    grid-template-columns: 1fr;
-    grid-template-areas: 'prev' 'next' 'all';
-  }
-  .pager-all,
-  .pager-next {
-    justify-self: start;
-  }
-}
-
-/* Post page */
-.title {
-  font-size: clamp(2.25rem, 4.6vw, 4rem);
-  font-weight: 600;
-  line-height: 1.05;
-  letter-spacing: -0.025em;
-  max-width: 22ch;
-  text-wrap: balance;
-  margin-top: clamp(1.5rem, 3vw, 2.5rem);
-}
-
 /* Contact form: plain boxed fields. */
-.contact-form {
-  max-width: 36rem;
-  margin-top: 2rem;
-}
 .contact-form > div + div,
 .contact-form > div + button {
   margin-top: 1.25rem;
@@ -298,13 +99,6 @@ main > .sr-only + section .word {
   resize: none;
   field-sizing: content;
   min-height: calc(6lh + 1rem);
-}
-.form-note {
-  max-width: 36rem;
-  margin-top: 2rem;
-}
-.form-note + .contact-form {
-  margin-top: 0.75rem;
 }
 /* An invalid field, only after the visitor touched it: a second ink line inside the
    border, and words in the label. */
@@ -340,8 +134,7 @@ main > .sr-only + section .word {
   cursor: progress;
 }
 .notice {
-  max-width: 36rem;
-  margin-top: 1.5rem;
+  margin-bottom: 1.5rem;
   padding: 0.6rem 0.9rem;
   border: 1px solid var(--color-ink);
 }
@@ -349,10 +142,6 @@ main > .sr-only + section .word {
 /* Rendered markdown bodies, in the same one-ink system. */
 .prose > * + * {
   margin-top: 1em;
-}
-.prose.copy,
-.reading.copy {
-  line-height: 1.6;
 }
 .prose h2,
 .prose h3 {
@@ -362,10 +151,10 @@ main > .sr-only + section .word {
   margin-top: 2.25em;
 }
 .prose h2 {
-  font-size: clamp(1.625rem, 2.5vw, 2.125rem);
+  font-size: 1.35em;
 }
 .prose h3 {
-  font-size: 1.25rem;
+  font-size: 1.1em;
 }
 .prose hr {
   margin-block: 2.25em;
@@ -388,7 +177,7 @@ main > .sr-only + section .word {
 .prose blockquote {
   padding-left: 1.5rem;
   border-left: 1px solid var(--color-ink);
-  font-size: 1.375rem;
+  font-size: 1.15em;
   line-height: 1.4;
 }
 .prose code {
@@ -399,7 +188,7 @@ main > .sr-only + section .word {
   overflow-x: auto;
   padding: 1rem;
   border: 1px solid var(--color-ink);
-  font-size: 1rem;
+  font-size: 0.9em;
   line-height: 1.5;
 }
 .prose pre code {
@@ -410,12 +199,7 @@ main > .sr-only + section .word {
   height: auto;
 }
 
-/* Fine-print footer */
-.colophon {
-  margin-top: clamp(4rem, 8vw, 7rem);
-  padding-block: 1rem 2.5rem;
-  border-top: 1px solid var(--color-ink);
-}
+/* Footer */
 .colophon ul {
   display: flex;
   flex-wrap: wrap;
@@ -430,9 +214,7 @@ main > .sr-only + section .word {
   margin-inline: -8px;
 }
 @media (pointer: coarse) {
-  .wordmark a,
   .colophon a,
-  .pager a,
   .skip-link {
     min-height: 44px;
   }
@@ -452,30 +234,66 @@ main > .sr-only + section .word {
 #contact-sent:target ~ #contact-form {
   display: none;
 }
+/* Without the form, its note "All fields are required." goes away too. */
+.entry:has(#contact-sent:target, #contact-sent.is-shown) .side {
+  display: none;
+}
 
-/* Landing page.
+/* The page frame, the same on every page.
    Below 66.25rem: one column, first the picture, then the text.
-   From 66.25rem: text at the left, pictures at the right edge without gaps. All sizes there
-   scale with the window: --u is 1px in a window of 1440px. */
-.landing {
+   From 66.25rem: a left column for the logo and short notes, a text column, and a picture
+   column at the right edge. All sizes there scale with the window: --u is 1px in a window
+   of 1440px. */
+.site {
   --unit: 0.056px;
   --large: 2.321;
   --above: 0.875rem;
   --below: 0.875rem;
   --bar: round(calc(var(--above) + 450 * var(--unit) * var(--large) + var(--below)), 1px);
+  --bar-logo: round(calc(var(--bar) - 450 * var(--unit) * (var(--large) - 1)), 1px);
   --edge: 0.9375rem;
-  --word: 2.25rem;
+  --name: 2.25rem;
+  --page-name: 2.75rem;
+  --ratio: 6 / 5;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
   font-size: 1.125rem;
   line-height: 1.55;
 }
-.landing main {
+main {
   position: relative;
 }
-.landing a {
+.site :is(a, button, input, textarea, .notice) {
   scroll-margin-top: calc(var(--bar) + 1rem);
+}
+.site .fine {
+  font-size: 0.77em;
 }
 #eugenius {
   scroll-margin-top: var(--bar);
+}
+
+/* Header: the finished logo, where the two words of the landing page put it. */
+.site-head {
+  position: sticky;
+  z-index: 3;
+  top: 0;
+  height: var(--bar-logo);
+  background: var(--color-paper);
+  border-bottom: 1px solid var(--color-ink);
+}
+.site-head a {
+  --pad: 8px;
+  position: absolute;
+  top: calc(var(--above) - var(--pad));
+  left: calc(var(--edge) - var(--pad));
+  width: calc(1875 * var(--unit) + 2 * var(--pad));
+  height: calc(450 * var(--unit) + 2 * var(--pad));
+}
+.site-head .logo-half {
+  top: var(--pad);
+  left: var(--pad);
 }
 
 /* The two words are two halves of the logo, in two boxes with the same coordinates.
@@ -485,7 +303,7 @@ main > .sr-only + section .word {
 @property --met {
   syntax: '<number>';
   inherits: true;
-  initial-value: 0;
+  initial-value: 1;
 }
 .landing {
   --met: 0;
@@ -537,6 +355,7 @@ main > .sr-only + section .word {
   width: calc(1875 * var(--unit));
   height: calc(450 * var(--unit));
   overflow: visible;
+  fill: currentColor;
 }
 /* The words get smaller and move right. The bars grow in the space behind them, one after
    the other: the upper bars from the top, the lower bars from the bottom. */
@@ -585,54 +404,99 @@ main > .sr-only + section .word {
   order: -1;
   width: 100%;
   height: auto;
-  aspect-ratio: 6 / 5;
+  aspect-ratio: var(--ratio);
   object-fit: cover;
 }
-.work-text {
+.work-text,
+.entry,
+.page-head {
   padding: 1.25rem var(--edge) 1.75rem;
 }
-.work-text h3 {
-  font-size: var(--word);
+.entry {
+  border-top: 1px solid var(--color-ink);
+}
+.name,
+.page-name {
+  font-size: var(--name);
   font-weight: 600;
   line-height: 1.17;
   letter-spacing: -0.02em;
+  overflow-wrap: break-word;
 }
-.work-text h3 a {
+.page-name {
+  font-size: var(--page-name);
+  line-height: 1.07;
+  letter-spacing: -0.03em;
+}
+.name a {
   text-underline-offset: 0.14em;
 }
 /* The link of the name also covers the picture. */
-.work-text h3 a::after {
+.work-text .name a::after {
   content: '';
   position: absolute;
   z-index: 1;
   inset: 0 0 auto;
-  aspect-ratio: 6 / 5;
+  aspect-ratio: var(--ratio);
 }
-.work-text p {
+.work-text p:not(.name) {
   max-width: 40rem;
   margin-top: 0.5rem;
 }
-.work-text p + p {
+.work-text p + p:not(.name),
+.work-text .prose {
   margin-top: 0.875rem;
 }
 
-.landing .colophon {
-  margin-top: 0;
-  padding: 0;
-  font-size: inherit;
+/* The next and the previous work: a low row with a strip of the picture. */
+.pager {
+  --ratio: 3 / 1;
 }
-.landing .colophon nav {
+.pager .work-text p:not(.name) {
+  margin-top: 0;
+}
+
+/* Text pages: a row has a heading or a note at the left and the text beside it. */
+.entry > *,
+.page-head > * {
+  max-width: 40rem;
+}
+.entry > * + *,
+.page-head > * + * {
+  margin-top: 0.875rem;
+}
+h2.side {
+  font-weight: 600;
+}
+.text > * + * {
+  margin-top: 0.875rem;
+}
+.text,
+.prose {
+  overflow-wrap: anywhere;
+}
+.text dl > div + div {
+  margin-top: 0.875rem;
+}
+
+.colophon {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  border-top: 1px solid var(--color-ink);
+}
+.colophon nav {
   padding: 1.25rem var(--edge);
 }
-.landing .colophon > p {
-  margin: 0;
+.colophon > p {
+  flex: 1;
   padding: 1.75rem var(--edge);
   background: var(--color-ink);
   color: var(--color-paper);
 }
 
 @media (min-width: 66.25rem) {
-  .landing {
+  .site {
     --u: calc(min(100vw, 1760px) / 1440);
     --unit: calc(0.064 * var(--u));
     --large: 2.8;
@@ -642,9 +506,16 @@ main > .sr-only + section .word {
     --row: round(calc(420 * var(--u)), 1px);
     --edge: calc(40 * var(--u));
     --column: calc(304 * var(--u));
-    --word: calc(40 * var(--u));
+    --name: calc(40 * var(--u));
+    --page-name: calc(56 * var(--u));
     font-size: calc(22 * var(--u));
     line-height: calc(35 * var(--u));
+  }
+  /* Only the left column belongs to the logo. The content starts beside it. */
+  .site-head {
+    width: calc(292 * var(--u));
+    margin-bottom: calc(-1 * var(--bar-logo));
+    border-bottom: 0;
   }
   .landing main {
     display: grid;
@@ -699,36 +570,83 @@ main > .sr-only + section .word {
     height: 100%;
     aspect-ratio: auto;
   }
-  .work-text {
+  .work-text,
+  .entry,
+  .page-head {
     display: grid;
     grid-template-columns: calc(var(--column) - var(--edge)) minmax(0, calc(576 * var(--u)));
     align-content: start;
     padding: calc(24 * var(--u) - 1px) 0 calc(32 * var(--u)) var(--edge);
+  }
+  .work-text {
     border-top: 1px solid var(--color-ink);
   }
-  .work-text h3 {
+  .entry,
+  .page-head {
+    margin-right: var(--picture);
+  }
+  .work-text > *,
+  .entry > *,
+  .page-head > * {
     grid-column: 2;
+    max-width: none;
+    margin-top: 0;
+  }
+  .side,
+  .work-text > .name + p,
+  .work-text > .page-name + p,
+  .pager .work-text > p:first-child {
+    grid-column: 1;
+    padding-right: calc(24 * var(--u));
+  }
+  .name {
     margin-bottom: calc(10 * var(--u));
     line-height: calc(46 * var(--u));
   }
-  .work-text h3 a::after {
+  .page-name {
+    margin-bottom: calc(10 * var(--u));
+    line-height: calc(60 * var(--u));
+  }
+  /* The capitals of the page name start at the height of the logo. */
+  .page-head,
+  .work-text:has(> .page-name) {
+    padding-top: calc(22 * var(--u));
+    border-top: 0;
+  }
+  .above-pictures {
+    min-height: calc(var(--bar) - 10 * var(--u));
+    margin-right: 0;
+    padding-bottom: 0;
+    border-right: var(--picture) solid var(--color-ink);
+  }
+  .work-text .prose,
+  .work-links {
+    padding-top: calc(17.5 * var(--u));
+  }
+  .pager {
+    --row: round(calc(210 * var(--u)), 1px);
+  }
+  .pager .work-text {
+    align-items: baseline;
+  }
+  .work-text .name a::after {
     inset: 0 0 0 auto;
     width: var(--picture);
     aspect-ratio: auto;
   }
-  .work-text p,
-  .work-text p + p {
+  .work-text p:not(.name),
+  .work-text p + p:not(.name) {
     max-width: none;
     margin-top: 0;
   }
 
-  .landing .colophon {
+  .colophon {
     display: grid;
     grid-template-columns: minmax(0, 1fr) var(--picture);
     min-height: calc(140 * var(--u));
     border-top: 0;
   }
-  .landing .colophon nav {
+  .colophon nav {
     display: flex;
     flex-wrap: wrap;
     align-content: start;
@@ -736,19 +654,19 @@ main > .sr-only + section .word {
     padding: calc(35 * var(--u) - 1px) 0 0 var(--column);
     border-top: 1px solid var(--color-ink);
   }
-  .landing .colophon > p {
+  .colophon > p {
     padding: calc(35 * var(--u)) var(--edge) 0;
   }
-  .landing .colophon a {
+  .colophon a {
     min-height: 0;
   }
 }
 
 @media print {
-  .lockup {
+  .lockup,
+  .site-head {
     position: relative;
   }
-  .running-head nav,
   .contact-form,
   .colophon ul,
   .pager,
