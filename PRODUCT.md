@@ -54,7 +54,7 @@ status, from live product to bare idea. The company name is the structure of the
   for blog articles and projects come later and will be colorful, so the interface must
   stay out of their way. Typeface, layout and motion are free.
 - **Plain structure.** No dots, no circles, no status symbols and no decorative devices in
-  the interface. Flat and 2D: pictures only for the works and the portrait. The owner rejected a status-dot system on 2026-10-06.
+  the interface. Flat and 2D: pictures only for the works, the portrait and one for each text page (owner, 2027-01-01). The owner rejected a status-dot system on 2026-10-06.
   Status is a word.
 - The two words "Eugenius" / "Works" and the two homepage sections of the same names. On
   the landing page the words meet at the top while the visitor scrolls and form the logo.

@@ -246,6 +246,14 @@ test('every work on the landing page has a picture with a text alternative', () 
   for (const row of rows) assert.match(row, /<img\b[^>]*\salt="[^"]+"/);
 });
 
+test('every text page has one page picture', () => {
+  for (const name of ['contact', 'imprint', 'privacy', 'blog']) {
+    const html = readFileSync(join(DIST, name, 'index.html'), 'utf8');
+    assert.equal((html.match(/class="page-picture"/g) ?? []).length, 1, `${name}: one picture`);
+  }
+  assert.match(readFileSync(join(DIST, '404.html'), 'utf8'), /class="page-picture"/);
+});
+
 test('the two words on the landing page carry the two halves of the logo, and the halves fit', () => {
   const html = readFileSync(join(DIST, 'index.html'), 'utf8');
   const halves = html.match(/<h2 class="lockup[\s\S]*?<\/h2>/g) ?? [];

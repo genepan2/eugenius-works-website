@@ -1,5 +1,7 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import PagePicture from '../components/PagePicture.astro';
+import picture from '../assets/pages/privacy.svg';
 import Entry from '../components/Entry.astro';
 import { COMPANY } from '../consts';
 
@@ -10,6 +12,7 @@ const LAST_UPDATED = '2026-09-22';
   title="Privacy Policy"
   description="How this site handles personal data: hosting, cookieless analytics, and the contact form."
 >
+  <PagePicture src={picture} />
   <header class="page-head">
     <h1 class="page-name">Privacy</h1>
     <p class="side">

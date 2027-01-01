@@ -1,5 +1,7 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import PagePicture from '../components/PagePicture.astro';
+import picture from '../assets/pages/imprint.svg';
 import Entry from '../components/Entry.astro';
 import { COMPANY } from '../consts';
 ---
@@ -8,6 +10,7 @@ import { COMPANY } from '../consts';
   title="Imprint"
   description={`Provider identification and legal details for ${COMPANY.legalName}.`}
 >
+  <PagePicture src={picture} />
   <header class="page-head">
     <h1 class="page-name">Imprint</h1>
   </header>

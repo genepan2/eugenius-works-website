@@ -1,5 +1,7 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import PagePicture from '../../components/PagePicture.astro';
+import picture from '../../assets/pages/blog.svg';
 import PostList from '../../components/PostList.astro';
 import { getPublishedPosts } from '../../content';
 
@@ -10,6 +12,7 @@ const posts = await getPublishedPosts();
   title="Blog"
   description="Articles about design, development, artificial intelligence, entrepreneurship, and business."
 >
+  <PagePicture src={picture} />
   <header class="page-head">
     <h1 class="page-name">Blog</h1>
     {posts.length === 0 && <p>No posts yet.</p>}

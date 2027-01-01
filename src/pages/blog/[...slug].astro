@@ -1,8 +1,9 @@
 ---
 import type { GetStaticPaths, InferGetStaticPropsType } from 'astro';
-import { Image } from 'astro:assets';
 import { render } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import PagePicture from '../../components/PagePicture.astro';
+import picture from '../../assets/pages/blog.svg';
 import { getPublishedPosts } from '../../content';
 import { postLd } from '../../jsonld';
 import { readingTime } from '../../reading-time';
@@ -31,6 +32,7 @@ const text = encodeURIComponent(post.data.title);
   publishedTime={post.data.date}
   jsonLd={postLd(post.data.title, post.data.date, canonical)}
 >
+  <PagePicture src={post.data.cover ?? picture} />
   <article class="page-head">
     <h1 class="page-name">{post.data.title}</h1>
     <p class="side">
@@ -39,15 +41,6 @@ const text = encodeURIComponent(post.data.title);
       <span>, {minutes} min read</span>
     </p>
     <div class="prose">
-      {post.data.cover && (
-        <Image
-          src={post.data.cover}
-          alt=""
-          widths={[640, 1280, 1920]}
-          sizes="(min-width: 66.25rem) 40vw, 100vw"
-          priority
-        />
-      )}
       <Content />
     </div>
   </article>

@@ -1,0 +1,15 @@
+---
+import type { ImageMetadata } from 'astro';
+import { Image } from 'astro:assets';
+
+/** The one picture of a text page. It stands in the picture column while the text scrolls. */
+interface Props {
+  src: ImageMetadata;
+}
+
+const { src } = Astro.props;
+---
+
+<div class="page-picture">
+  <Image src={src} alt="" priority />
+</div>

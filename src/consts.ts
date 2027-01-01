@@ -28,18 +28,18 @@ export const COMPANY = {
 };
 
 // The header holds only the logo, so the footer carries every link. Adding a link stays
-// a one-line change in one of these two arrays. Row 1 is the site itself, row 2 is legal
-// and social.
+// a one-line change in one of these two arrays. The second one stands apart, because its
+// links leave the site.
 export const FOOTER_SITE_LINKS = [
   { label: 'Home', href: '/' },
   { label: 'Works', href: '/works/' },
   { label: 'Blog', href: '/blog/' },
   { label: 'Contact', href: '/contact/' },
-];
-
-export const FOOTER_LEGAL_LINKS = [
   { label: 'Imprint', href: '/imprint/' },
   { label: 'Privacy', href: '/privacy/' },
+];
+
+export const FOOTER_SOCIAL_LINKS = [
   { label: 'LinkedIn', href: LINKEDIN_URL },
   { label: 'X', href: X_URL },
 ];

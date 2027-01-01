@@ -7,7 +7,7 @@ import {
   AUTHOR,
   ENTITY,
   FOOTER_SITE_LINKS,
-  FOOTER_LEGAL_LINKS,
+  FOOTER_SOCIAL_LINKS,
   CLOUDFLARE_ANALYTICS_TOKEN,
 } from '../consts';
 import { getPublishedPosts } from '../content';
@@ -130,7 +130,7 @@ const analyticsEnabled =
             ))}
           </ul>
           <ul>
-            {FOOTER_LEGAL_LINKS.map((link) => (
+            {FOOTER_SOCIAL_LINKS.map((link) => (
               <li>
                 <a href={link.href}>{link.label}</a>
               </li>

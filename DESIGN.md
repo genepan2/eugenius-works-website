@@ -22,11 +22,6 @@ typography:
     fontSize: "1.125rem"
     fontWeight: 400
     lineHeight: 1.55
-  body-strong:
-    fontFamily: "Archivo Variable, Archivo Fallback, sans-serif"
-    fontSize: "1.125rem"
-    fontWeight: 600
-    lineHeight: 1.55
   quote:
     fontFamily: "Archivo Variable, Archivo Fallback, sans-serif"
     fontSize: "1.15em"
@@ -138,7 +133,7 @@ All sizes from 66.25rem scale with the window. The pixel values below are for a 
 - **Page name** (600, 56px, 2.75rem on a phone, tracking -0.03em): the `h1` of every page except the landing page: "Works", the title of a work or a post, "Blog", "Contact", "Imprint", "Privacy", "Not found". It has no period. Its capitals start at the height of the logo.
 - **Name** (600, 40px, 2.25rem on a phone, tracking -0.02em): the names of works and posts in a list, as an underlined link.
 - **Body** (400, 22px with a line of 35px, 1.125rem on a phone): all running text. The about text is 26px, 1.3125rem on a phone.
-- **Body, strong** (600, same size as body): the headings of the legal pages, in the left column.
+- **Side note** (400, same size as body): the status words, the dates and the headings of the legal pages, in the left column. They all look the same.
 - **Post body headings:** `h2` is 1.35em and `h3` is 1.1em, both 600.
 - **Quote** (400, 1.15em, line-height 1.4): block quotes in a post, behind a 1px ink rule at the left with 1.5rem padding.
 - **Label** (400, 0.77em, line-height 1.4, tabular numerals): form labels and the terms in the imprint.
@@ -155,7 +150,7 @@ Every page uses one frame (`.site` in `src/styles/global.css`), set by `src/layo
 - **Below 66.25rem:** one column. The picture comes first, then name, note and text. The logo stands in a white bar with a 1px hairline.
 - **Rows:** a 1px hairline above each row, from the left edge of the window to the picture column.
 
-**Pages without pictures** (Blog, Contact, Imprint, Privacy, Not found) leave the picture column white down to the footer.
+**Text pages** (Blog, posts, Contact, Imprint, Privacy, Not found) have one picture each (`src/components/PagePicture.astro`, drawings in `src/assets/pages/`). From 66.25rem it fills the picture column, is as high as the window at most, and stays there while the text scrolls. The page is at least as high as the window. Below 66.25rem the picture stands at the top in the ratio 3:2. The drawings are flat shapes on a 12 × 20 grid, and the main shape is in the middle, because the edges can be cut off.
 
 **The landing page.** Two sections only: "Eugenius" with the three about paragraphs, then "Works" with one row for each work. It has no header. The page has a visually hidden `h1` "Eugenius Works", and the two words are `h2`.
 - **From 66.25rem:** the pictures stand without gaps. In a window of 1440px the portrait field goes down to the first picture, and a row is at least 420px high. "Eugenius", "Works" and the status words stand in the left column. The name of a work stands in the text column, above its description.
@@ -163,7 +158,7 @@ Every page uses one frame (`.site` in `src/styles/global.css`), set by `src/layo
 - **The logo.** "Eugenius" stays large at the top of the window when the page scrolls. "Works" comes up in the same size and stops right below it. Only at that moment both words become the logo, in 0.41 seconds: they get smaller and move right, and the six bars of the icon grow in the space at the left, three from the top and three from the bottom. Scrolling back reverses it. A visitor who asked for reduced motion gets the logo at once. The logo is 120px wide in a window of 1440px and 105px on a phone. From 66.25rem it stands in the left column only, without a bar. Below that it has a white bar with a 1px hairline.
 - **Stand-in:** the ink field is the place of the portrait.
 
-**Images.** A work `cover` fills the picture column of its row. A post `cover` and the images in a post body stand in the text column.
+**Images.** A work `cover` fills the picture column of its row. A post `cover` takes the place of the page picture. The images in a post body stand in the text column.
 
 **Breakpoints:** 66.25rem (one column or three) and `pointer: coarse` (small link targets grow to 44px).
 
@@ -239,7 +234,7 @@ The form is on `/contact/` only. The intro sentence stands under the page name. 
 - **Disabled:** stays solid ink with paper text. The cursor shows progress and the label changes to "Sending…". It never turns gray.
 
 ### Footer
-The same on every page. A 1px hairline, then all links in the text column: the site, then legal and social. The copyright line stands on ink in the picture column. On a short page the footer grows down to the end of the window. On a phone the links stand in two rows, and the copyright line stands on ink below them. Links wrap with a 1.25rem gap.
+The same on every page. A 1px hairline, then all links in the text column: the pages of the site, and after a wide gap LinkedIn and X. The copyright line stands on ink in the picture column. On a phone LinkedIn and X stand in their own row, and the copyright line stands on ink below them. Links wrap with a 1.25rem gap.
 
 ### Skip Link
 Ink background, paper text, fine print. It is off screen until it gets focus, then stands at the top left.

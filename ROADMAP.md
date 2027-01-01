@@ -15,6 +15,7 @@ work at the right. "Works" stops below "Eugenius" at the top of the window, and 
 become the logo with its icon (`src/components/LogoHalf.astro`, `src/scripts/lockup.ts`).
 The typeface of the whole site changed from Jost to Archivo, the one in the chosen prototype.
 The letters of the logo file are not Archivo.
+Each text page has one new drawing (`src/assets/pages/`); the owner has not approved them yet.
 Still needed from the owner: the portrait (it goes into `.portrait` in
 `src/pages/index.astro`).
 All other pages use the same frame, header and footer (`src/layouts/BaseLayout.astro`).

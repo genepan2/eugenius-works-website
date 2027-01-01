@@ -1,11 +1,14 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import PagePicture from '../components/PagePicture.astro';
+import picture from '../assets/pages/contact.svg';
 ---
 
 <BaseLayout
   title="Contact"
   description="Send a note to Eugen Panov. The message is delivered by email."
 >
+  <PagePicture src={picture} />
   <header class="page-head">
     <h1 class="page-name">Contact</h1>
     <p>

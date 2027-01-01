@@ -1,11 +1,14 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import PagePicture from '../components/PagePicture.astro';
+import picture from '../assets/pages/not-found.svg';
 import { getPublishedPosts } from '../content';
 
 const hasPosts = (await getPublishedPosts()).length > 0;
 ---
 
 <BaseLayout title="Not found" description="This page does not exist." noindex>
+  <PagePicture src={picture} />
   <div class="page-head">
     <h1 class="page-name">Not found</h1>
     <p>
