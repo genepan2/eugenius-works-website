@@ -683,6 +683,9 @@ main {
   .colophon > p {
     padding: calc(35 * var(--u)) var(--edge) 0;
   }
+  .colophon ul {
+    column-gap: calc(20 * var(--u));
+  }
   .colophon a {
     min-height: 0;
   }
