@@ -115,9 +115,9 @@ components:
 
 **Creative North Star: "Two words"**
 
-The company name is the structure of the site. "Eugenius" is the person and "Works" is the work. The landing page holds these two sections and nothing else. When the visitor scrolls, the two words meet at the top of the window and form the wordmark. Each section starts with its word, set large at the left edge. Everything below the word is normal text.
+The company name is the structure of the site. "Eugenius" is the person and "Works" is the work. The landing page holds these two sections and nothing else. When the visitor scrolls, the two words meet at the top of the window and become the logo. Each section starts with its word, set large at the left edge. Everything below the word is normal text.
 
-The interface is plain and has only text. The one exception is the pictures of the works and the portrait. It has one ink, one typeface and one left axis. Lists are rows between hairlines. Status is a word. Forms are plain boxes. There is no symbol, no frame and no motion. Interface color stays out, because the images that come later are in color and must stand alone.
+The interface is plain and has only text. The one exception is the pictures of the works and the portrait. It has one ink, one typeface and one left axis. Lists are rows between hairlines. Status is a word. Forms are plain boxes. There is no symbol except the logo icon, no frame, and no motion except the change of the two words into the logo. Interface color stays out, because the images that come later are in color and must stand alone.
 
 The owner selected this structure from a rendered mockup (`.impeccable/mocks/plain/c-desktop.png`) after he rejected an earlier version with status dots. Build a visual change in a worktree, serve it as a live preview, and open the pull request after the owner approves the preview.
 
@@ -128,7 +128,7 @@ The owner selected this structure from a rendered mockup (`.impeccable/mocks/pla
 - One left axis. Nothing is centered. On the landing page a column of pictures stands at the right edge.
 - Hairlines of 1px rule the rows. Corners are square.
 - Status is a word.
-- No motion.
+- No motion, with one exception: the two words become the logo.
 
 ## Colors
 
@@ -159,7 +159,8 @@ The palette is two values: pure black ink on pure white paper.
 
 ### Hierarchy
 - **Display** (600, `clamp(3.5rem, 11vw, 6rem)`, line-height 1, tracking -0.035em): the display word on every page except the landing page. It is the page word: "Works", the title of a work, "Blog", "Contact", "Imprint", "Privacy", "Not found". It has no period. Long words can break.
-- **Landing word** (600, 56px in a window of 1440px, 2.25rem on a phone, tracking -0.02em): "Eugenius", "Works" and the names of the works on the landing page.
+- **Landing word**: "Eugenius" and "Works" on the landing page are outlines from the logo file, not text in Archivo. The capitals are 36px high in a window of 1440px and 26px on a phone.
+- **Work name** (600, 40px in a window of 1440px, 2.25rem on a phone, tracking -0.02em): the names of the works on the landing page.
 - **Display, long** (600, `clamp(2.75rem, 11vw, 6rem)`): the title of a work on its own page. The lower floor keeps a long title whole on a 320px screen.
 - **Headline** (600, `clamp(2.25rem, 4.6vw, 4rem)`, line-height 1.05, tracking -0.025em, max 22ch, balanced): the title of a blog post. It replaces the display word on a post page.
 - **Title** (600, 1.75rem, line-height 1.2, tracking -0.01em): subheads of the legal pages. A post body `h2` is `clamp(1.625rem, 2.5vw, 2.125rem)` and an `h3` is 1.25rem, both 600 at line-height 1.15.
@@ -182,11 +183,11 @@ This section describes every page except the landing page, which has its own par
 **Vertical rhythm.** The display word has `clamp(3rem, 6vw, 5rem)` above it and `clamp(1.25rem, 2.5vw, 2rem)` below it. The first word of a page has `clamp(1.5rem, 3vw, 2.5rem)` above it. The footer stands `clamp(4rem, 8vw, 7rem)` below the content.
 
 **The landing page.** Two sections only: "Eugenius" with the three about paragraphs, then "Works" with one row for each work. It uses the full width of the window and has no header. The page has a visually hidden `h1` "Eugenius Works", and the two words are `h2`.
-- **From 66.25rem:** text at the left, a column of pictures at the right edge, without gaps. All sizes scale with the window up to 1760px. In a window of 1440px the picture column is 504px, the portrait field is 504px high, a row is at least 420px high, and the text column starts at 304px.
+- **From 66.25rem:** text at the left, a column of pictures at the right edge, without gaps. All sizes scale with the window up to 1760px. In a window of 1440px the picture column is 504px, the portrait field goes down to the first picture, a row is at least 420px high, and the text column starts at 304px. "Eugenius", "Works" and the status words stand in the left column. The name of a work stands in the text column, above its description.
 - **Below 66.25rem:** one column. The portrait comes first, then the text. In a row the picture comes first, then name, status and description. Pictures are 6:5 and go from edge to edge.
-- **The wordmark.** At load there is no bar. "Eugenius" stays at the top of the window when the page scrolls. "Works" comes up, stops next to it on the same line and brings a 1px hairline with it. At that moment the logo icon appears at once. Nothing else stands in the bar. The words only follow the scroll: no transition, no change of size.
+- **The logo.** "Eugenius" stays large at the top of the window when the page scrolls. "Works" comes up in the same size and stops right below it. Only at that moment both words become the logo, in 0.41 seconds: they get smaller and move right, and the six bars of the icon grow in the space at the left, three from the top and three from the bottom. Scrolling back reverses it. A visitor who asked for reduced motion gets the logo at once. The logo is 120px wide in a window of 1440px and 105px on a phone. From 66.25rem it stands in the left column only, without a bar. Below that it has a white bar with a 1px hairline.
 - **The footer** holds all links. The copyright line stands on ink under the pictures.
-- **Stand-ins:** the ink field is the place of the portrait, and the ink square is the place of the logo icon.
+- **Stand-in:** the ink field is the place of the portrait.
 
 **The reading column.** 36rem wide at most, flush left. Blocks are 1em apart. Sections of the legal pages are 3rem apart. Long URLs wrap at any width. The contact form, its notices and its intro text use the same 36rem width.
 
@@ -203,9 +204,9 @@ This section describes every page except the landing page, which has its own par
 The system is flat. There are no shadows, no blur, no layers and no tonal steps. A state change swaps ink and paper. It never lifts an element.
 
 ### Named Rules
-**The Flat Paper Rule.** Nothing stands above the paper, except the wordmark of the landing page, which covers the text that scrolls under it. Separation comes from a hairline or from white space, not from depth.
+**The Flat Paper Rule.** Nothing stands above the paper, except the logo of the landing page, which covers the text that scrolls under it. Separation comes from a hairline or from white space, not from depth.
 
-**The No Motion Rule.** Nothing moves. There is no transition, no animation, no page transition and no smooth scrolling. A state changes at once.
+**The No Motion Rule.** Nothing moves, except the two words of the landing page when they become the logo. There is no other transition, no animation, no page transition and no smooth scrolling. A state changes at once.
 
 ## Shapes
 
@@ -303,7 +304,7 @@ Inline code and code blocks use the monospace stack. A code block has a 1px ink 
 - **Don't** write a `style` attribute into the markup. The tests fail.
 - **Don't** add a second large element to a section or a page.
 - **Don't** center content.
-- **Don't** add motion: no transition, no animation, no page transition, no smooth scrolling.
+- **Don't** add motion other than the logo change of the landing page: no transition, no animation, no page transition, no smooth scrolling.
 - **Don't** use a round bullet or a middle dot. Lists use a dash marker and separators are commas.
 - **Don't** color code. Syntax highlighting stays off.
 

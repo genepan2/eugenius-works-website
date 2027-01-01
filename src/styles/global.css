@@ -458,7 +458,11 @@ main > .sr-only + section .word {
    From 66.25rem: text at the left, pictures at the right edge without gaps. All sizes there
    scale with the window: --u is 1px in a window of 1440px. */
 .landing {
-  --bar: 3.5rem;
+  --unit: 0.056px;
+  --large: 2.321;
+  --above: 0.875rem;
+  --below: 0.875rem;
+  --bar: round(calc(var(--above) + 450 * var(--unit) * var(--large) + var(--below)), 1px);
   --edge: 0.9375rem;
   --word: 2.25rem;
   font-size: 1.125rem;
@@ -470,52 +474,93 @@ main > .sr-only + section .word {
 .landing a {
   scroll-margin-top: calc(var(--bar) + 1rem);
 }
-#eugenius,
-#works {
+#eugenius {
   scroll-margin-top: var(--bar);
 }
 
-/* The two words. Each one scrolls with the page until it reaches the top, then it stays. */
+/* The two words are two halves of the logo, in two boxes with the same coordinates.
+   "Eugenius" stays at the top of the window. "Works" scrolls up and stops right below it. Only
+   then both become the logo: --met goes from 0 (two large words) to 1 (the logo).
+   --unit is the size of one unit of the logo file, --large the size of the words before that. */
+@property --met {
+  syntax: '<number>';
+  inherits: true;
+  initial-value: 0;
+}
+.landing {
+  --met: 0;
+  transition: --met 410ms cubic-bezier(0.65, 0, 0.35, 1);
+}
+.landing.is-met {
+  --met: 1;
+}
+@media (prefers-reduced-motion: reduce) {
+  .landing {
+    transition: none;
+  }
+}
 .lockup {
   position: sticky;
   top: 0;
-  z-index: 2;
   height: var(--bar);
-  padding-left: var(--edge);
-  background: var(--color-paper);
-  font-size: var(--word);
-  font-weight: 600;
-  line-height: var(--bar);
-  letter-spacing: -0.02em;
-  white-space: nowrap;
+  pointer-events: none;
 }
-.lockup-second {
-  z-index: 3;
-  margin-top: calc(-1 * var(--bar));
-  background: none;
-}
-/* The unseen first word gives "Works" its exact place next to "Eugenius". */
-.lockup-second::before {
-  content: 'Eugenius\00a0';
-  visibility: hidden;
-}
-/* The rule under the bar arrives together with "Works". */
-.lockup-second::after {
+/* White ground. "Eugenius" covers only its own line, and "Works" brings the rest with it.
+   The ground of "Eugenius" ends above the lower bars of the icon. */
+.lockup::before {
   content: '';
   position: absolute;
-  inset: 100% 0 auto;
-  height: 1px;
-  background: var(--color-ink);
+  z-index: -1;
+  inset: 0 0 auto;
+  background: var(--color-paper);
 }
-.lockup-icon {
-  display: none;
-  width: 0.7em;
-  height: 0.7em;
-  margin-left: 0.24em;
-  background: var(--color-ink);
+.lockup-first {
+  z-index: 2;
+  margin-bottom: calc(-200 * var(--unit) * var(--large));
 }
-.is-met .lockup-icon {
-  display: inline-block;
+.lockup-first::before {
+  height: calc(
+    var(--above) + (245 * var(--large) * (1 - var(--met)) + 140 * var(--met)) * var(--unit)
+  );
+}
+.lockup-second {
+  z-index: 1;
+}
+.lockup-second::before {
+  height: round(calc(var(--bar) - 450 * var(--unit) * (var(--large) - 1) * var(--met)), 1px);
+  border-bottom: 1px solid var(--color-ink);
+}
+.logo-half {
+  position: absolute;
+  top: var(--above);
+  left: var(--edge);
+  width: calc(1875 * var(--unit));
+  height: calc(450 * var(--unit));
+  overflow: visible;
+}
+/* The words get smaller and move right. The bars grow in the space behind them, one after
+   the other: the upper bars from the top, the lower bars from the bottom. */
+.logo-letters {
+  transform: translateX(calc(600px * var(--met)))
+    scale(calc(var(--large) + (1 - var(--large)) * var(--met))) translateX(-600px);
+}
+.logo-bar {
+  --from: 0.25;
+  --to: 0.7;
+  transform: scaleY(clamp(0, (var(--met) - var(--from)) / (var(--to) - var(--from)), 1));
+  transform-box: fill-box;
+  transform-origin: top;
+}
+.logo-bar:nth-of-type(2) {
+  --from: 0.45;
+  --to: 0.85;
+}
+.logo-bar:nth-of-type(3) {
+  --from: 0.65;
+  --to: 1;
+}
+.lockup-second .logo-bar {
+  transform-origin: bottom;
 }
 
 .portrait {
@@ -524,18 +569,13 @@ main > .sr-only + section .word {
 }
 .about {
   max-width: 42rem;
-  padding: 0.5rem var(--edge) calc(var(--bar) + 1.25rem);
+  padding: 0 var(--edge) 1.75rem;
   font-size: 1.3125rem;
   line-height: 1.35;
 }
 .about p + p {
   margin-top: 0.875rem;
 }
-/* Keeps the negative margin of "Works" inside. */
-#works {
-  display: flow-root;
-}
-
 .work-row {
   position: relative;
   display: flex;
@@ -594,34 +634,46 @@ main > .sr-only + section .word {
 @media (min-width: 66.25rem) {
   .landing {
     --u: calc(min(100vw, 1760px) / 1440);
-    --bar: round(calc(84 * var(--u)), 1px);
+    --unit: calc(0.064 * var(--u));
+    --large: 2.8;
+    --above: calc(32 * var(--u));
+    --bar: round(calc(136 * var(--u)), 1px);
     --picture: round(calc(504 * var(--u)), 1px);
     --row: round(calc(420 * var(--u)), 1px);
     --edge: calc(40 * var(--u));
     --column: calc(304 * var(--u));
-    --word: calc(56 * var(--u));
+    --word: calc(40 * var(--u));
     font-size: calc(22 * var(--u));
     line-height: calc(35 * var(--u));
   }
   .landing main {
     display: grid;
     grid-template-columns: minmax(0, 1fr) var(--picture);
-    grid-template-rows: minmax(var(--picture), auto) auto;
+    grid-template-rows: minmax(calc(480 * var(--u)), auto) auto;
   }
   .portrait {
     grid-area: 1 / 2;
     aspect-ratio: auto;
+    /* Down to the first picture, beside "Works". */
+    margin-bottom: calc(-1 * var(--bar));
+  }
+  /* Only the left column belongs to the logo. The text beside it scrolls free. */
+  .lockup {
+    width: calc(292 * var(--u));
   }
   /* Both rows, so that the word can stay to the end of the page. */
   .lockup-first {
     grid-area: 1 / 1 / 3;
     align-self: start;
-    background: none;
+    margin-bottom: 0;
+  }
+  .lockup-second::before {
+    border-bottom: 0;
   }
   .about {
     grid-area: 1 / 1;
     max-width: none;
-    padding: calc(34.5 * var(--u)) var(--edge) calc(119 * var(--u)) var(--column);
+    padding: calc(23.5 * var(--u)) var(--edge) calc(56 * var(--u)) var(--column);
     font-size: calc(26 * var(--u));
     line-height: calc(35 * var(--u));
   }
@@ -635,18 +687,6 @@ main > .sr-only + section .word {
   #works {
     grid-area: 2 / 1 / auto / 3;
   }
-  /* "Works" stands on the text column and brings the white ground of the bar with it.
-     So the text can pass beside "Eugenius" first. */
-  .lockup-second {
-    z-index: 1;
-    width: calc(100% - var(--picture));
-    padding-left: var(--column);
-    background: var(--color-paper);
-  }
-  .lockup-second::before {
-    content: none;
-  }
-
   .work-row {
     display: grid;
     grid-template-columns: minmax(0, 1fr) var(--picture);
@@ -663,13 +703,13 @@ main > .sr-only + section .word {
     display: grid;
     grid-template-columns: calc(var(--column) - var(--edge)) minmax(0, calc(576 * var(--u)));
     align-content: start;
-    padding: calc(24 * var(--u) - 1px) 0 calc(24 * var(--u)) var(--edge);
+    padding: calc(24 * var(--u) - 1px) 0 calc(32 * var(--u)) var(--edge);
     border-top: 1px solid var(--color-ink);
   }
   .work-text h3 {
-    grid-column: 1 / -1;
-    margin-bottom: calc(11 * var(--u));
-    line-height: calc(70 * var(--u));
+    grid-column: 2;
+    margin-bottom: calc(10 * var(--u));
+    line-height: calc(46 * var(--u));
   }
   .work-text h3 a::after {
     inset: 0 0 0 auto;
@@ -706,7 +746,7 @@ main > .sr-only + section .word {
 
 @media print {
   .lockup {
-    position: static;
+    position: relative;
   }
   .running-head nav,
   .contact-form,

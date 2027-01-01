@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import LogoHalf from '../components/LogoHalf.astro';
 import WorkRows from '../components/WorkRows.astro';
 import { person, website } from '../jsonld';
 import { getSortedProjects } from '../content';
@@ -14,11 +15,12 @@ const projects = await getSortedProjects();
   <div class="portrait"></div>
 
   {/*
-    The two halves of the company name. Each one scrolls up with the page and stays
-    at the top. There they stand side by side and form the wordmark.
+    The two halves of the company name. "Eugenius" stays at the top of the window. "Works"
+    scrolls up and stops right below it. Then both together become the logo.
   */}
   <h2 class="lockup lockup-first" id="eugenius">
-    Eugenius
+    <span class="sr-only">Eugenius</span>
+    <LogoHalf word="Eugenius" />
   </h2>
   <div class="about">
     <p>
@@ -37,9 +39,9 @@ const projects = await getSortedProjects();
   </div>
 
   <section id="works" aria-labelledby="works-word">
-    {/* The black square stands in for the logo icon. It shows when both words meet. */}
     <h2 class="lockup lockup-second" id="works-word">
-      Works<span class="lockup-icon"></span>
+      <span class="sr-only">Works</span>
+      <LogoHalf word="Works" />
     </h2>
     <WorkRows projects={projects} />
   </section>

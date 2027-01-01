@@ -1,6 +1,6 @@
 # Roadmap: eugenius-works-website
 
-_updated 2026-12-31 by Claude_
+_updated 2027-01-01 by Claude_
 
 The plain "Two words" redesign and the technical hardening are live at
 https://eugenius-works.com since 2026-10-08.
@@ -9,12 +9,14 @@ https://eugenius-works.com since 2026-10-08.
 
 ### landing page with pictures — open
 next: the owner checks the live preview, then open the pull request into `develop`
-last: 2026-12-31
+last: 2027-01-01
 Built on the branch `feat/landing-two-words`: text at the left, one flat picture for each
-work at the right, and the two words that meet at the top and form the wordmark. The
-typeface of the whole site changed from Jost to Archivo, the one in the chosen prototype.
+work at the right. "Works" stops below "Eugenius" at the top of the window, and both words
+become the logo with its icon (`src/components/LogoHalf.astro`, `src/scripts/lockup.ts`).
+The typeface of the whole site changed from Jost to Archivo, the one in the chosen prototype.
+The letters of the logo file are not Archivo.
 Still needed from the owner: the portrait (it goes into `.portrait` in
-`src/pages/index.astro`) and the logo icon (it replaces `.lockup-icon` there).
+`src/pages/index.astro`).
 Later: the same design for the work pages, and links from the project texts to blog
 articles once those exist.
 

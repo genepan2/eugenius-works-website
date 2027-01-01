@@ -1,11 +1,10 @@
-/** Shows the logo icon while "Works" stands at the top of the window, next to "Eugenius". */
-const word = document.querySelector('.lockup-second')!;
-const rows = word.nextElementSibling!;
+/** Marks the page while "Works" stands at the top of the window, below "Eugenius". The style sheet then turns both words into the logo. */
+const page = document.querySelector('.landing')!;
+const works = document.querySelector('#works')!;
 
-// At rest the first row starts right below the word. Once the word stays, the rows move under it.
+// "Works" is the first thing in its section, so it stops when the section reaches the top.
 const update = () => {
-  const met = rows.getBoundingClientRect().top < word.getBoundingClientRect().bottom - 1;
-  word.classList.toggle('is-met', met);
+  page.classList.toggle('is-met', works.getBoundingClientRect().top <= 0.5);
 };
 
 addEventListener('scroll', update, { passive: true });

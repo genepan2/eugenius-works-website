@@ -226,3 +226,24 @@ test('every work on the landing page has a picture with a text alternative', () 
   assert.ok(rows.length > 0, 'the landing page lists no work');
   for (const row of rows) assert.match(row, /<img\b[^>]*\salt="[^"]+"/);
 });
+
+test('the two words on the landing page carry the two halves of the logo, and the halves fit', () => {
+  const html = readFileSync(join(DIST, 'index.html'), 'utf8');
+  const halves = html.match(/<h2 class="lockup[\s\S]*?<\/h2>/g) ?? [];
+  assert.equal(halves.length, 2, 'the logo needs two halves');
+  const [upper, lower] = halves.map((half) =>
+    [...half.matchAll(/<rect\b[^>]*>/g)].map(([tag]) => {
+      const read = (name: string) => Number(tag.match(new RegExp(`\\s${name}="([\\d.]+)"`))?.[1]);
+      return { x: read('x'), y: read('y'), height: read('height') };
+    }),
+  );
+  assert.equal(upper.length, 3);
+  upper.forEach((bar, i) => {
+    assert.equal(bar.x, lower[i].x, 'the bars stand above each other');
+    assert.equal(lower[i].y - (bar.y + bar.height), 50, 'every gap in the icon is the same');
+    assert.equal(lower[i].y + lower[i].height, 450, 'the lower bars end on one line');
+  });
+  // A screen reader gets the words as text, because the drawing is hidden from it.
+  assert.match(halves[0], />Eugenius</);
+  assert.match(halves[1], />Works</);
+});
